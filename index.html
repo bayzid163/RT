@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RT</title>
+  <style>
+    :root {
+      --bg: #06070c;
+      --surface: #101320;
+      --surface-2: #171c2e;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f5f7ff;
+      --muted: #9aa4bf;
+      --gold: #f5b942;
+      --purple: #9b5cff;
+      --pink: #ff4fa3;
+      --teal: #14b8a6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(155, 92, 255, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(255, 79, 163, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(20, 184, 166, 0.14), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      padding: 18px 14px 96px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-right: 112px;
+      min-height: 46px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, var(--gold), var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Upgraded Clear & Tactile RT Button */
+    .rt-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px 5px 6px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(245, 185, 66, 0.85);
+      background: linear-gradient(135deg, #2b184a 0%, #6d28d9 52%, #db2777 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.55),
+        0 0 16px rgba(155, 92, 255, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .rt-btn:hover {
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.65),
+        0 0 22px rgba(245, 185, 66, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .rt-btn:active {
+      transform: scale(0.93) translateY(1px);
+    }
+
+    .rt-btn-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      background: rgba(0, 0, 0, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+    }
+
+    .rt-btn-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .rt-btn-label {
+      line-height: 1;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .rt-btn-arrow {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      margin-left: -2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .app-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      padding: 15px 8px 12px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      overflow: hidden;
+    }
+
+    .app-card:active {
+      transform: scale(0.95);
+    }
+
+    .app-card:hover {
+      border-color: var(--gold);
+    }
+
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--purple), var(--teal));
+      font-weight: 800;
+      font-size: 1.15rem;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .app-icon img,
+    .app-icon svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .badge {
+      font-size: 0.66rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.16);
+      color: #5eead4;
+      border: 1px solid rgba(20, 184, 166, 0.35);
+    }
+
+    /* Drawers / Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      z-index: 80;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .overlay.open {
+      display: block;
+    }
+
+    .panel {
+      max-width: 720px;
+      margin: 24px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-head-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rt-head-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(245, 185, 66, 0.6);
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: #fff;
+    }
+
+    .ai-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .chat-log {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .msg.user {
+      background: rgba(155, 92, 255, 0.2);
+      border: 1px solid rgba(155, 92, 255, 0.4);
+      align-self: flex-end;
+    }
+
+    .msg.ai {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+
+    textarea, input {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #070911;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    textarea:focus, input:focus {
+      border-color: var(--teal);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .row.two {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .admin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .admin-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .admin-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mini-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: var(--purple);
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .mini-icon img, .mini-icon svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .admin-meta {
+      min-width: 0;
+    }
+
+    .admin-meta strong {
+      display: block;
+      font-size: 0.88rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .admin-meta span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <button class="rt-btn" id="rtBtn" type="button" aria-label="RT">
+    <span class="rt-btn-avatar">
+      <img src="https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/ec565a27-7774-4b4c-94cf-10bf645122ba.png" alt="RT" onerror="this.remove();" />
+    </span>
+    <span class="rt-btn-label">RT</span>
+    <span class="rt-btn-arrow">▾</span>
+  </button>
+
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1>RT</h1>
+      </div>
+    </div>
+
+    <div class="grid" id="homeGrid"></div>
+  </div>
+
+  <!-- RT Drawer -->
+  <div class="overlay" id="rtOverlay">
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-head-title">
+          <img class="rt-head-avatar" src="https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/ec565a27-7774-4b4c-94cf-10bf645122ba.png" alt="RT" onerror="this.style.display='none';" />
+          <h2>RT</h2>
+        </div>
+        <button class="btn" id="closeRt">বন্ধ</button>
+      </div>
+      <div class="grid" id="rtGrid"></div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Overlay (Only triggered via URL ending with Bayzid.com) -->
+  <div class="overlay" id="adminOverlay">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Admin Panel</h2>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" id="exportBtn">JSON Export</button>
+          <button class="btn" id="closeAdmin">বন্ধ</button>
+        </div>
+      </div>
+
+      <div class="ai-box">
+        <div class="chat-log" id="chatLog">
+          <div class="msg ai">অ্যাপের নাম, লিংক এবং আইকন/প্রোফাইল পিকের HTML কোড (যেমন &lt;img src="..."&gt; বা &lt;svg&gt;...&lt;/svg&gt;) লিখে পাঠাও। আমি হোম পেইজ ও RT-তে যুক্ত করে দেবো।</div>
+        </div>
+        <textarea id="aiPrompt" rows="4" placeholder="উদাহরণ:
+নাম: Telegram
+লিংক: https://t.me/example
+আইকন: <img src=&quot;https://example.com/avatar.png&quot; alt=&quot;TG&quot; />"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end;">
+          <button class="btn btn-primary" id="aiSendBtn">AI দিয়ে যোগ করো</button>
+        </div>
+      </div>
+
+      <div class="row two">
+        <input id="manualName" type="text" placeholder="অ্যাপের নাম" />
+        <input id="manualUrl" type="url" placeholder="https://example.com" />
+      </div>
+      <div class="row">
+        <textarea id="manualIconHtml" rows="2" placeholder="আইকন বা প্রোফাইল পিকের HTML কোড (ঐচ্ছিক)"></textarea>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button class="btn" id="manualAddBtn">ম্যানুয়াল যোগ</button>
+        </div>
+      </div>
+
+      <div class="admin-list" id="adminList"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'bayzid_hub_apps_v1';
+
+    const seedApps = [
+      {
+        id: 'seed-1',
+        name: 'GitHub',
+        url: 'https://github.com',
+        iconHtml: '',
+        addedByAi: false
+      },
+      {
+        id: 'seed-2',
+        name: 'MDN',
+        url: 'https://developer.mozilla.org',
+        iconHtml: '',
+        addedByAi: false
+      }
+    ];
+
+    function loadApps() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(raw) ? raw : seedApps;
+      } catch {
+        return seedApps;
+      }
+    }
+
+    function saveApps(apps) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+    }
+
+    function normalizeUrl(raw) {
+      let val = (raw || '').trim();
+      if (!val) return '';
+      if (!/^https?:\/\//i.test(val)) val = 'https://' + val;
+      try {
+        const u = new URL(val);
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+      } catch {
+        return '';
+      }
+    }
+
+    function sanitizeIconHtml(html) {
+      if (!html || !html.trim()) return '';
+      const tpl = document.createElement('template');
+      tpl.innerHTML = html.trim();
+      const allowedTags = new Set(['IMG', 'SVG', 'PATH', 'CIRCLE', 'RECT', 'G', 'DEFS', 'LINEARGRADIENT', 'STOP']);
+
+      const walk = (node) => {
+        [...node.children].forEach(child => {
+          if (!allowedTags.has(child.tagName)) {
+            child.remove();
+            return;
+          }
+          [...child.attributes].forEach(attr => {
+            const n = attr.name.toLowerCase();
+            if (n.startsWith('on') || n === 'srcdoc') child.removeAttribute(attr.name);
+            if (n === 'src' || n === 'href') {
+              const v = attr.value.trim().toLowerCase();
+              if (v.startsWith('javascript:') || v.startsWith('data:text/html')) {
+                child.removeAttribute(attr.name);
+              }
+            }
+          });
+          walk(child);
+        });
+      };
+      walk(tpl.content);
+      return tpl.innerHTML;
+    }
+
+    function renderIcon(container, app) {
+      container.innerHTML = '';
+      const clean = sanitizeIconHtml(app.iconHtml);
+      if (clean) {
+        container.innerHTML = clean;
+      } else {
+        container.textContent = (app.name || 'AP').slice(0, 2).toUpperCase();
+      }
+    }
+
+    function buildCard(app, showRtBadge = false) {
+      const a = document.createElement('a');
+      a.className = 'app-card';
+      a.href = app.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+
+      const icon = document.createElement('div');
+      icon.className = 'app-icon';
+      renderIcon(icon, app);
+
+      const name = document.createElement('div');
+      name.className = 'app-name';
+      name.textContent = app.name;
+
+      a.append(icon, name);
+
+      if (showRtBadge) {
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = 'RT';
+        a.appendChild(badge);
+      }
+      return a;
+    }
+
+    function renderAll() {
+      const apps = loadApps();
+      const homeGrid = document.getElementById('homeGrid');
+      const rtGrid = document.getElementById('rtGrid');
+      const adminList = document.getElementById('adminList');
+
+      homeGrid.innerHTML = '';
+      rtGrid.innerHTML = '';
+      adminList.innerHTML = '';
+
+      apps.forEach(app => homeGrid.appendChild(buildCard(app, false)));
+
+      const rtApps = apps.filter(a => a.addedByAi);
+      rtApps.forEach(app => rtGrid.appendChild(buildCard(app, true)));
+
+      apps.forEach(app => {
+        const row = document.createElement('div');
+        row.className = 'admin-item';
+
+        const left = document.createElement('div');
+        left.className = 'admin-item-left';
+
+        const mini = document.createElement('div');
+        mini.className = 'mini-icon';
+        renderIcon(mini, app);
+
+        const meta = document.createElement('div');
+        meta.className = 'admin-meta';
+        meta.innerHTML = `<strong>${escapeText(app.name)}</strong><span>${escapeText(app.url)}</span>`;
+
+        left.append(mini, meta);
+
+        const del = document.createElement('button');
+        del.className = 'btn';
+        del.textContent = 'মুছুন';
+        del.onclick = () => {
+          const next = loadApps().filter(item => item.id !== app.id);
+          saveApps(next);
+          renderAll();
+        };
+
+        row.append(left, del);
+        adminList.appendChild(row);
+      });
+    }
+
+    function escapeText(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function addApp({ name, url, iconHtml, addedByAi }) {
+      const cleanUrl = normalizeUrl(url);
+      if (!name || !cleanUrl) return false;
+      const apps = loadApps();
+      apps.unshift({
+        id: 'app-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        name: name.trim(),
+        url: cleanUrl,
+        iconHtml: sanitizeIconHtml(iconHtml || ''),
+        addedByAi: Boolean(addedByAi)
+      });
+      saveApps(apps);
+      renderAll();
+      return true;
+    }
+
+    function appendChat(role, text) {
+      const log = document.getElementById('chatLog');
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    document.getElementById('aiSendBtn').onclick = () => {
+      const prompt = document.getElementById('aiPrompt').value.trim();
+      if (!prompt) return;
+      appendChat('user', prompt);
+
+      const nameMatch = prompt.match(/(?:নাম|name)\s*[:：]\s*(.+)/i);
+      const urlMatch = prompt.match(/https?:\/\/[^\s"'<>]+/i);
+      const htmlMatch = prompt.match(/<(?:img|svg)[\s\S]*?(?:\/>|<\/svg>)/i);
+
+      const name = nameMatch ? nameMatch[1].split('\n')[0].trim() : (urlMatch ? new URL(urlMatch[0]).hostname.replace(/^www\./, '') : '');
+      const url = urlMatch ? urlMatch[0] : '';
+      const iconHtml = htmlMatch ? htmlMatch[0] : '';
+
+      if (addApp({ name, url, iconHtml, addedByAi: true })) {
+        appendChat('ai', `যুক্ত হয়েছে: "${name}" (${url}) — হোম পেইজ এবং RT উভয় জায়গায় দেখা যাবে।`);
+        document.getElementById('aiPrompt').value = '';
+      } else {
+        appendChat('ai', 'নাম বা বৈধ লিংক (https://...) পাইনি। এভাবে দাও:\nনাম: App Name\nলিংক: https://...\nআইকন: <img src="..." />');
+      }
+    };
+
+    document.getElementById('manualAddBtn').onclick = () => {
+      const name = document.getElementById('manualName').value.trim();
+      const url = document.getElementById('manualUrl').value.trim();
+      const iconHtml = document.getElementById('manualIconHtml').value.trim();
+      if (!addApp({ name, url, iconHtml, addedByAi: false })) {
+        alert('সঠিক নাম এবং লিংক দাও।');
+        return;
+      }
+      document.getElementById('manualName').value = '';
+      document.getElementById('manualUrl').value = '';
+      document.getElementById('manualIconHtml').value = '';
+    };
+
+    document.getElementById('exportBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(loadApps(), null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'rt-apps.json';
+      a.click();
+    };
+
+    const rtOverlay = document.getElementById('rtOverlay');
+    document.getElementById('rtBtn').onclick = () => rtOverlay.classList.add('open');
+    document.getElementById('closeRt').onclick = () => rtOverlay.classList.remove('open');
+
+    const adminOverlay = document.getElementById('adminOverlay');
+    function checkAdminRoute() {
+      const full = window.location.href.toLowerCase();
+      const isAdmin =
+        full.endsWith('bayzid.com') ||
+        full.endsWith('bayzid.com/') ||
+        window.location.hash.toLowerCase().includes('bayzid.com') ||
+        window.location.search.toLowerCase().includes('bayzid.com');
+      if (isAdmin) adminOverlay.classList.add('open');
+    }
+
+    document.getElementById('closeAdmin').onclick = () => adminOverlay.classList.remove('open');
+    window.addEventListener('hashchange', checkAdminRoute);
+
+    renderAll();
+    checkAdminRoute();
+  </script>
+</body>
+</html>
