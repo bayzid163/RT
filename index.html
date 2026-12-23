@@ -60,7 +60,6 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Upgraded Clear & Tactile RT Button */
     .rt-btn {
       position: fixed;
       top: 14px;
@@ -83,13 +82,6 @@
         0 0 16px rgba(155, 92, 255, 0.45),
         inset 0 1px 0 rgba(255, 255, 255, 0.35);
       transition: transform 0.14s ease, box-shadow 0.14s ease;
-    }
-
-    .rt-btn:hover {
-      box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.65),
-        0 0 22px rgba(245, 185, 66, 0.5),
-        inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     .rt-btn:active {
@@ -152,6 +144,7 @@
       border: 1px solid var(--border);
       color: var(--text);
       text-decoration: none;
+      cursor: pointer;
       transition: transform 0.14s ease, border-color 0.14s ease;
       overflow: hidden;
     }
@@ -204,7 +197,6 @@
       border: 1px solid rgba(20, 184, 166, 0.35);
     }
 
-    /* Drawers / Modals */
     .overlay {
       position: fixed;
       inset: 0;
@@ -264,6 +256,10 @@
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .btn-primary {
@@ -402,6 +398,67 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+
+    .rt-viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      flex-direction: column;
+      background: var(--bg);
+    }
+
+    .rt-viewer.open {
+      display: flex;
+    }
+
+    .rt-viewer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rt-viewer-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .rt-viewer-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(245, 185, 66, 0.75);
+      flex-shrink: 0;
+    }
+
+    .rt-viewer-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .rt-viewer-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .rt-viewer iframe {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      background: #0b0e17;
+    }
   </style>
 </head>
 <body>
@@ -423,7 +480,7 @@
     <div class="grid" id="homeGrid"></div>
   </div>
 
-  <!-- RT Drawer -->
+  <!-- RT Drawer (Only AI-added apps) -->
   <div class="overlay" id="rtOverlay">
     <div class="panel">
       <div class="panel-head">
@@ -441,34 +498,31 @@
   <div class="overlay" id="adminOverlay">
     <div class="panel">
       <div class="panel-head">
-        <h2>Admin Panel</h2>
+        <h2>Admin</h2>
         <div style="display:flex;gap:8px;">
-          <button class="btn" id="exportBtn">JSON Export</button>
+          <button class="btn" id="exportBtn">JSON</button>
           <button class="btn" id="closeAdmin">বন্ধ</button>
         </div>
       </div>
 
       <div class="ai-box">
         <div class="chat-log" id="chatLog">
-          <div class="msg ai">অ্যাপের নাম, লিংক এবং আইকন/প্রোফাইল পিকের HTML কোড (যেমন &lt;img src="..."&gt; বা &lt;svg&gt;...&lt;/svg&gt;) লিখে পাঠাও। আমি হোম পেইজ ও RT-তে যুক্ত করে দেবো।</div>
+          <div class="msg ai">নাম, লিংক এবং আইকন/প্রোফাইল পিকের HTML কোড দিলে শুধু RT-তে যুক্ত হবে।</div>
         </div>
-        <textarea id="aiPrompt" rows="4" placeholder="উদাহরণ:
-নাম: Telegram
-লিংক: https://t.me/example
-আইকন: <img src=&quot;https://example.com/avatar.png&quot; alt=&quot;TG&quot; />"></textarea>
+        <textarea id="aiPrompt" rows="4" placeholder="নাম: App&#10;লিংক: https://...&#10;আইকন: <img src=&quot;...&quot; />"></textarea>
         <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end;">
-          <button class="btn btn-primary" id="aiSendBtn">AI দিয়ে যোগ করো</button>
+          <button class="btn btn-primary" id="aiSendBtn">AI যোগ</button>
         </div>
       </div>
 
       <div class="row two">
-        <input id="manualName" type="text" placeholder="অ্যাপের নাম" />
-        <input id="manualUrl" type="url" placeholder="https://example.com" />
+        <input id="manualName" type="text" placeholder="নাম" />
+        <input id="manualUrl" type="url" placeholder="https://..." />
       </div>
       <div class="row">
-        <textarea id="manualIconHtml" rows="2" placeholder="আইকন বা প্রোফাইল পিকের HTML কোড (ঐচ্ছিক)"></textarea>
+        <textarea id="manualIconHtml" rows="2" placeholder="আইকন HTML (ঐচ্ছিক)"></textarea>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
-          <button class="btn" id="manualAddBtn">ম্যানুয়াল যোগ</button>
+          <button class="btn" id="manualAddBtn">হোমে যোগ</button>
         </div>
       </div>
 
@@ -476,23 +530,32 @@
     </div>
   </div>
 
+  <!-- Fullscreen In-App RT Viewer -->
+  <div class="rt-viewer" id="rtViewer">
+    <div class="rt-viewer-bar">
+      <div class="rt-viewer-left">
+        <img class="rt-viewer-avatar" src="https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/ec565a27-7774-4b4c-94cf-10bf645122ba.png" alt="RT" onerror="this.style.display='none';" />
+        <div class="rt-viewer-title" id="rtViewerTitle">RT</div>
+      </div>
+      <div class="rt-viewer-actions">
+        <button class="btn" id="rtReloadBtn" type="button">রিলোড</button>
+        <a class="btn" id="rtExternalBtn" href="#" target="_blank" rel="noopener noreferrer">বাইরে</a>
+        <button class="btn btn-primary" id="rtCloseViewerBtn" type="button">RT-তে ফিরুন</button>
+      </div>
+    </div>
+    <iframe id="rtFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+  </div>
+
   <script>
-    const STORAGE_KEY = 'bayzid_hub_apps_v1';
+    const STORAGE_KEY = 'rt_apps_v2';
 
     const seedApps = [
       {
-        id: 'seed-1',
+        id: 'seed-home-1',
         name: 'GitHub',
         url: 'https://github.com',
         iconHtml: '',
-        addedByAi: false
-      },
-      {
-        id: 'seed-2',
-        name: 'MDN',
-        url: 'https://developer.mozilla.org',
-        iconHtml: '',
-        addedByAi: false
+        target: 'home'
       }
     ];
 
@@ -560,12 +623,36 @@
       }
     }
 
+    const rtViewer = document.getElementById('rtViewer');
+    const rtFrame = document.getElementById('rtFrame');
+    const rtViewerTitle = document.getElementById('rtViewerTitle');
+    const rtExternalBtn = document.getElementById('rtExternalBtn');
+
+    function openInRT(app) {
+      const cleanUrl = normalizeUrl(app.url);
+      if (!cleanUrl) return;
+      rtViewerTitle.textContent = app.name || 'RT';
+      rtExternalBtn.href = cleanUrl;
+      rtFrame.src = cleanUrl;
+      rtViewer.classList.add('open');
+    }
+
+    document.getElementById('rtReloadBtn').onclick = () => {
+      if (rtFrame.src && rtFrame.src !== 'about:blank') {
+        rtFrame.src = rtFrame.src;
+      }
+    };
+
+    document.getElementById('rtCloseViewerBtn').onclick = () => {
+      rtViewer.classList.remove('open');
+      rtFrame.src = 'about:blank';
+    };
+
     function buildCard(app, showRtBadge = false) {
-      const a = document.createElement('a');
-      a.className = 'app-card';
-      a.href = app.url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'app-card';
+      btn.onclick = () => openInRT(app);
 
       const icon = document.createElement('div');
       icon.className = 'app-icon';
@@ -575,15 +662,21 @@
       name.className = 'app-name';
       name.textContent = app.name;
 
-      a.append(icon, name);
+      btn.append(icon, name);
 
       if (showRtBadge) {
         const badge = document.createElement('span');
         badge.className = 'badge';
         badge.textContent = 'RT';
-        a.appendChild(badge);
+        btn.appendChild(badge);
       }
-      return a;
+      return btn;
+    }
+
+    function escapeText(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
     }
 
     function renderAll() {
@@ -596,9 +689,10 @@
       rtGrid.innerHTML = '';
       adminList.innerHTML = '';
 
-      apps.forEach(app => homeGrid.appendChild(buildCard(app, false)));
+      const homeApps = apps.filter(a => a.target === 'home');
+      const rtApps = apps.filter(a => a.target === 'rt');
 
-      const rtApps = apps.filter(a => a.addedByAi);
+      homeApps.forEach(app => homeGrid.appendChild(buildCard(app, false)));
       rtApps.forEach(app => rtGrid.appendChild(buildCard(app, true)));
 
       apps.forEach(app => {
@@ -614,7 +708,7 @@
 
         const meta = document.createElement('div');
         meta.className = 'admin-meta';
-        meta.innerHTML = `<strong>${escapeText(app.name)}</strong><span>${escapeText(app.url)}</span>`;
+        meta.innerHTML = `<strong>${escapeText(app.name)} (${app.target.toUpperCase()})</strong><span>${escapeText(app.url)}</span>`;
 
         left.append(mini, meta);
 
@@ -632,13 +726,7 @@
       });
     }
 
-    function escapeText(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function addApp({ name, url, iconHtml, addedByAi }) {
+    function addApp({ name, url, iconHtml, target }) {
       const cleanUrl = normalizeUrl(url);
       if (!name || !cleanUrl) return false;
       const apps = loadApps();
@@ -647,7 +735,7 @@
         name: name.trim(),
         url: cleanUrl,
         iconHtml: sanitizeIconHtml(iconHtml || ''),
-        addedByAi: Boolean(addedByAi)
+        target: target === 'rt' ? 'rt' : 'home'
       });
       saveApps(apps);
       renderAll();
@@ -676,11 +764,11 @@
       const url = urlMatch ? urlMatch[0] : '';
       const iconHtml = htmlMatch ? htmlMatch[0] : '';
 
-      if (addApp({ name, url, iconHtml, addedByAi: true })) {
-        appendChat('ai', `যুক্ত হয়েছে: "${name}" (${url}) — হোম পেইজ এবং RT উভয় জায়গায় দেখা যাবে।`);
+      if (addApp({ name, url, iconHtml, target: 'rt' })) {
+        appendChat('ai', `"${name}" শুধু RT-তে যুক্ত হয়েছে।`);
         document.getElementById('aiPrompt').value = '';
       } else {
-        appendChat('ai', 'নাম বা বৈধ লিংক (https://...) পাইনি। এভাবে দাও:\nনাম: App Name\nলিংক: https://...\nআইকন: <img src="..." />');
+        appendChat('ai', 'নাম বা বৈধ লিংক দাও।');
       }
     };
 
@@ -688,7 +776,7 @@
       const name = document.getElementById('manualName').value.trim();
       const url = document.getElementById('manualUrl').value.trim();
       const iconHtml = document.getElementById('manualIconHtml').value.trim();
-      if (!addApp({ name, url, iconHtml, addedByAi: false })) {
+      if (!addApp({ name, url, iconHtml, target: 'home' })) {
         alert('সঠিক নাম এবং লিংক দাও।');
         return;
       }
