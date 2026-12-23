@@ -356,12 +356,22 @@
       color: #fff;
     }
 
+    .btn-live {
+      border: none;
+      background: linear-gradient(135deg, #e11d48, var(--live));
+      color: #fff;
+    }
+
     .ai-box {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px;
       margin-bottom: 14px;
+    }
+
+    .ai-box-live {
+      border-color: rgba(255, 46, 99, 0.45);
     }
 
     .section-label {
@@ -371,8 +381,12 @@
       margin: 14px 0 8px;
     }
 
+    .section-label-live {
+      color: #ff6b93;
+    }
+
     .chat-log {
-      max-height: 220px;
+      max-height: 170px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -629,14 +643,27 @@
         </div>
       </div>
 
+      <!-- 1. Separate AI for RT Apps -->
+      <div class="section-label">AI — RT অ্যাপ যোগ</div>
       <div class="ai-box">
-        <div class="chat-log" id="chatLog">
-          <div class="msg ai">RT অ্যাপ যোগ করতে: নাম, লিংক ও আইকন HTML দাও।
-Live হোস্ট যোগ করতে: "লাইভ: https://example.com/ | নাম: Host | ছবি: https://..." অথবা JSON ফিড লিংক দাও।</div>
+        <div class="chat-log" id="rtChatLog">
+          <div class="msg ai">শুধু RT বাটনের ড্রয়ারে অ্যাপ যোগ করতে নাম, লিংক ও আইকন HTML দাও।</div>
         </div>
-        <textarea id="aiPrompt" rows="4" placeholder="উদাহরণ:&#10;লাইভ: https://demoapp.com/&#10;নাম: Nabila&#10;ছবি: https://.../avatar.png&#10;লোগো: https://.../logo.png"></textarea>
+        <textarea id="rtAiPrompt" rows="3" placeholder="নাম: App&#10;লিংক: https://...&#10;আইকন: <img src=&quot;...&quot; />"></textarea>
         <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end;">
-          <button class="btn btn-primary" id="aiSendBtn">AI যোগ</button>
+          <button class="btn btn-primary" id="rtAiSendBtn">RT-তে AI যোগ</button>
+        </div>
+      </div>
+
+      <!-- 2. Separate AI for Live Hosts -->
+      <div class="section-label section-label-live">AI — Live হোস্ট যোগ</div>
+      <div class="ai-box ai-box-live">
+        <div class="chat-log" id="liveChatLog">
+          <div class="msg ai">হোম পেইজের লাইভ স্ট্রিপে হোস্ট যোগ করতে লিংক, নাম, ছবি ও লোগো (বা JSON ফিড) দাও।</div>
+        </div>
+        <textarea id="liveAiPrompt" rows="3" placeholder="লিংক: https://demoapp.com/&#10;নাম: Nabila&#10;ছবি: https://.../avatar.png&#10;লোগো: https://.../logo.png"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end;">
+          <button class="btn btn-live" id="liveAiSendBtn">Live AI যোগ</button>
         </div>
       </div>
 
@@ -655,7 +682,7 @@ Live হোস্ট যোগ করতে: "লাইভ: https://example.com/
       <div class="section-label">সংরক্ষিত অ্যাপ</div>
       <div class="admin-list" id="adminList"></div>
 
-      <div class="section-label">লাইভ প্রোফাইলসমূহ (হোম পেইজে)</div>
+      <div class="section-label section-label-live">লাইভ প্রোফাইলসমূহ (হোম পেইজে)</div>
       <div class="admin-list" id="liveList"></div>
     </div>
   </div>
@@ -1073,8 +1100,8 @@ Live হোস্ট যোগ করতে: "লাইভ: https://example.com/
       return 0;
     }
 
-    function appendChat(role, text) {
-      const log = document.getElementById('chatLog');
+    function appendChat(logId, role, text) {
+      const log = document.getElementById(logId);
       const div = document.createElement('div');
       div.className = 'msg ' + role;
       div.textContent = text;
@@ -1082,63 +1109,75 @@ Live হোস্ট যোগ করতে: "লাইভ: https://example.com/
       log.scrollTop = log.scrollHeight;
     }
 
-    document.getElementById('aiSendBtn').onclick = async () => {
-      const prompt = document.getElementById('aiPrompt').value.trim();
+    // Separate AI 1: RT Apps only
+    document.getElementById('rtAiSendBtn').onclick = () => {
+      const prompt = document.getElementById('rtAiPrompt').value.trim();
       if (!prompt) return;
-      appendChat('user', prompt);
+      appendChat('rtChatLog', 'user', prompt);
 
-      const isLiveMode = /(?:লাইভ|live)/i.test(prompt);
       const urls = prompt.match(/https?:\/\/[^\s"'<>]+/gi) || [];
       const nameMatch = prompt.match(/(?:নাম|name)\s*[:：]\s*(.+)/i);
-      const avatarMatch = prompt.match(/(?:ছবি|avatar|profile)\s*[:：]\s*(https?:\/\/[^\s"'<>]+)/i);
-      const logoMatch = prompt.match(/(?:লোগো|logo|icon)\s*[:：]\s*(https?:\/\/[^\s"'<>]+)/i);
       const htmlMatch = prompt.match(/<(?:img|svg)[\s\S]*?(?:\/>|<\/svg>)/i);
-
-      if (isLiveMode && urls.length) {
-        const targetUrl = urls[0];
-        const fetchedCount = await tryFetchLiveFeed(targetUrl);
-        if (fetchedCount > 0) {
-          appendChat('ai', `${targetUrl} থেকে ${fetchedCount} জন লাইভ প্রোফাইল হোম পেইজে যুক্ত হয়েছে।`);
-          document.getElementById('aiPrompt').value = '';
-          return;
-        }
-
-        const hostName = nameMatch ? nameMatch[1].split('\n')[0].trim() : new URL(targetUrl).hostname.replace(/^www\./, '');
-        const avatar = avatarMatch ? avatarMatch[1] : (urls[1] || '');
-        const appLogo = logoMatch ? logoMatch[1] : '';
-
-        if (addLiveHost({ name: hostName, url: targetUrl, avatar, appLogo })) {
-          appendChat('ai', `ডোমেইন থেকে সরাসরি ফিড না পাওয়ায় "${hostName}" কে LIVE হিসেবে হোম পেইজে যুক্ত করা হয়েছে।`);
-          document.getElementById('aiPrompt').value = '';
-        } else {
-          appendChat('ai', 'বৈধ লাইভ লিংক দাও।');
-        }
-        return;
-      }
 
       const name = nameMatch ? nameMatch[1].split('\n')[0].trim() : (urls[0] ? new URL(urls[0]).hostname.replace(/^www\./, '') : '');
       const url = urls[0] || '';
       const iconHtml = htmlMatch ? htmlMatch[0] : '';
 
       if (addApp({ name, url, iconHtml, target: 'rt' })) {
-        appendChat('ai', `"${name}" শুধু RT-তে যুক্ত হয়েছে।`);
-        document.getElementById('aiPrompt').value = '';
+        appendChat('rtChatLog', 'ai', `"${name}" শুধু RT-তে যুক্ত হয়েছে।`);
+        document.getElementById('rtAiPrompt').value = '';
       } else {
-        appendChat('ai', 'নাম বা বৈধ লিংক দাও।');
+        appendChat('rtChatLog', 'ai', 'নাম বা বৈধ লিংক দাও।');
+      }
+    };
+
+    // Separate AI 2: Live Hosts only
+    document.getElementById('liveAiSendBtn').onclick = async () => {
+      const prompt = document.getElementById('liveAiPrompt').value.trim();
+      if (!prompt) return;
+      appendChat('liveChatLog', 'user', prompt);
+
+      const urls = prompt.match(/https?:\/\/[^\s"'<>]+/gi) || [];
+      if (!urls.length) {
+        appendChat('liveChatLog', 'ai', 'বৈধ লাইভ লিংক দাও।');
+        return;
+      }
+
+      const targetUrl = urls[0];
+      const fetchedCount = await tryFetchLiveFeed(targetUrl);
+      if (fetchedCount > 0) {
+        appendChat('liveChatLog', 'ai', `${targetUrl} থেকে ${fetchedCount} জন লাইভ প্রোফাইল হোম পেইজে যুক্ত হয়েছে।`);
+        document.getElementById('liveAiPrompt').value = '';
+        return;
+      }
+
+      const nameMatch = prompt.match(/(?:নাম|name)\s*[:：]\s*(.+)/i);
+      const avatarMatch = prompt.match(/(?:ছবি|avatar|profile)\s*[:：]\s*(https?:\/\/[^\s"'<>]+)/i);
+      const logoMatch = prompt.match(/(?:লোগো|logo|icon)\s*[:：]\s*(https?:\/\/[^\s"'<>]+)/i);
+
+      const hostName = nameMatch ? nameMatch[1].split('\n')[0].trim() : new URL(targetUrl).hostname.replace(/^www\./, '');
+      const avatar = avatarMatch ? avatarMatch[1] : (urls[1] || '');
+      const appLogo = logoMatch ? logoMatch[1] : '';
+
+      if (addLiveHost({ name: hostName, url: targetUrl, avatar, appLogo })) {
+        appendChat('liveChatLog', 'ai', `"${hostName}" কে LIVE হিসেবে হোম পেইজে যুক্ত করা হয়েছে।`);
+        document.getElementById('liveAiPrompt').value = '';
+      } else {
+        appendChat('liveChatLog', 'ai', 'বৈধ লাইভ লিংক দাও।');
       }
     };
 
     document.getElementById('syncLiveBtn').onclick = async () => {
       const hosts = loadLiveHosts();
       if (!hosts.length) {
-        appendChat('ai', 'সিঙ্ক করার মতো কোনো লাইভ ডোমেইন নেই।');
+        appendChat('liveChatLog', 'ai', 'সিঙ্ক করার মতো কোনো লাইভ ডোমেইন নেই।');
         return;
       }
       let total = 0;
       for (const h of hosts) {
         total += await tryFetchLiveFeed(h.url);
       }
-      appendChat('ai', `Live Sync সম্পন্ন। নতুন পাওয়া লাইভ এন্ট্রি: ${total}`);
+      appendChat('liveChatLog', 'ai', `Live Sync সম্পন্ন। নতুন পাওয়া লাইভ এন্ট্রি: ${total}`);
     };
 
     document.getElementById('manualAddBtn').onclick = () => {
@@ -1194,9 +1233,9 @@ Live হোস্ট যোগ করতে: "লাইভ: https://example.com/
         }
 
         renderAll();
-        appendChat('ai', 'ব্যাকআপ JSON সফলভাবে ইমপোর্ট হয়েছে।');
+        appendChat('rtChatLog', 'ai', 'ব্যাকআপ JSON সফলভাবে ইমপোর্ট হয়েছে।');
       } catch {
-        appendChat('ai', 'JSON ফাইলটি ঠিকমতো পড়া যায়নি।');
+        appendChat('rtChatLog', 'ai', 'JSON ফাইলটি ঠিকমতো পড়া যায়নি।');
       }
       importFile.value = '';
     };
