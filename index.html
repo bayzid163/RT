@@ -16,6 +16,7 @@
       --purple: #9b5cff;
       --pink: #ff4fa3;
       --teal: #14b8a6;
+      --live: #ff2e63;
     }
 
     * {
@@ -46,7 +47,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       padding-right: 112px;
       min-height: 46px;
     }
@@ -60,7 +61,6 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Tactile Pill-Shaped RT Button */
     .rt-btn {
       position: fixed;
       top: 14px;
@@ -120,11 +120,97 @@
       margin-left: -2px;
     }
 
+    .live-strip {
+      display: none;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 4px 2px 14px;
+      scrollbar-width: none;
+    }
+
+    .live-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .live-strip.show {
+      display: flex;
+    }
+
+    .live-pill {
+      position: relative;
+      flex: 0 0 auto;
+      width: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 6px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 46, 99, 0.45);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .live-avatar-wrap {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--live), var(--gold));
+    }
+
+    .live-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0b0e17;
+      display: block;
+    }
+
+    .live-app-logo {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--bg);
+      object-fit: cover;
+      background: var(--surface-2);
+    }
+
+    .live-tag {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--live);
+      color: #fff;
+      box-shadow: 0 0 10px rgba(255, 46, 99, 0.7);
+    }
+
+    .live-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-top: 12px;
+      margin-top: 8px;
     }
 
     @media (min-width: 560px) {
@@ -225,6 +311,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 14px;
     }
@@ -275,6 +362,13 @@
       border-radius: 16px;
       padding: 12px;
       margin-bottom: 14px;
+    }
+
+    .section-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 14px 0 8px;
     }
 
     .chat-log {
@@ -400,7 +494,6 @@
       white-space: nowrap;
     }
 
-    /* Clean 2s RT Loading Animation (No extra text) */
     .rt-splash {
       position: fixed;
       inset: 0;
@@ -504,6 +597,7 @@
       </div>
     </div>
 
+    <div class="live-strip" id="liveStrip"></div>
     <div class="grid" id="homeGrid"></div>
   </div>
 
@@ -526,22 +620,27 @@
     <div class="panel">
       <div class="panel-head">
         <h2>Admin</h2>
-        <div style="display:flex;gap:8px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="syncLiveBtn">Live Sync</button>
           <button class="btn" id="exportBtn">JSON</button>
+          <button class="btn" id="importBtn">Import</button>
+          <input type="file" id="importFile" accept="application/json" style="display:none;" />
           <button class="btn" id="closeAdmin">বন্ধ</button>
         </div>
       </div>
 
       <div class="ai-box">
         <div class="chat-log" id="chatLog">
-          <div class="msg ai">নাম, লিংক এবং আইকন/প্রোফাইল পিকের HTML কোড দিলে শুধু RT-তে যুক্ত হবে।</div>
+          <div class="msg ai">RT অ্যাপ যোগ করতে: নাম, লিংক ও আইকন HTML দাও।
+Live হোস্ট যোগ করতে: "লাইভ: https://example.com/ | নাম: Host | ছবি: https://..." অথবা JSON ফিড লিংক দাও।</div>
         </div>
-        <textarea id="aiPrompt" rows="4" placeholder="নাম: App&#10;লিংক: https://...&#10;আইকন: <img src=&quot;...&quot; />"></textarea>
+        <textarea id="aiPrompt" rows="4" placeholder="উদাহরণ:&#10;লাইভ: https://demoapp.com/&#10;নাম: Nabila&#10;ছবি: https://.../avatar.png&#10;লোগো: https://.../logo.png"></textarea>
         <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end;">
           <button class="btn btn-primary" id="aiSendBtn">AI যোগ</button>
         </div>
       </div>
 
+      <div class="section-label">হোম অ্যাপ (ম্যানুয়াল)</div>
       <div class="row two">
         <input id="manualName" type="text" placeholder="নাম" />
         <input id="manualUrl" type="url" placeholder="https://..." />
@@ -553,7 +652,11 @@
         </div>
       </div>
 
+      <div class="section-label">সংরক্ষিত অ্যাপ</div>
       <div class="admin-list" id="adminList"></div>
+
+      <div class="section-label">লাইভ প্রোফাইলসমূহ (হোম পেইজে)</div>
+      <div class="admin-list" id="liveList"></div>
     </div>
   </div>
 
@@ -573,7 +676,8 @@
 
   <script>
     const STORAGE_KEY = 'rt_apps_v2';
-    const LEGACY_KEYS = ['bayzid_hub_apps_v1', 'rt_apps_v1'];
+    const LIVE_STORAGE_KEY = 'rt_live_hosts_v1';
+    const ALL_APP_KEYS = ['rt_apps_v2', 'bayzid_hub_apps_v1', 'rt_apps_v1'];
 
     const seedApps = [
       {
@@ -602,25 +706,19 @@
 
     function loadApps() {
       try {
-        const currentRaw = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (Array.isArray(currentRaw) && currentRaw.length) {
-          return currentRaw.map(normalizeRecord).filter(Boolean);
-        }
-
-        // Recover apps saved under previous storage keys
         const merged = [];
         const seen = new Set();
-        for (const key of LEGACY_KEYS) {
-          const oldRaw = JSON.parse(localStorage.getItem(key));
-          if (Array.isArray(oldRaw)) {
-            for (const item of oldRaw) {
-              const norm = normalizeRecord(item);
-              if (!norm) continue;
-              const sig = norm.target + '|' + norm.url.toLowerCase();
-              if (!seen.has(sig)) {
-                seen.add(sig);
-                merged.push(norm);
-              }
+
+        for (const key of ALL_APP_KEYS) {
+          const raw = JSON.parse(localStorage.getItem(key));
+          if (!Array.isArray(raw)) continue;
+          for (const item of raw) {
+            const norm = normalizeRecord(item);
+            if (!norm) continue;
+            const sig = norm.target + '|' + norm.url.toLowerCase() + '|' + norm.name.toLowerCase();
+            if (!seen.has(sig)) {
+              seen.add(sig);
+              merged.push(norm);
             }
           }
         }
@@ -636,7 +734,27 @@
     }
 
     function saveApps(apps) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+      const serialized = JSON.stringify(apps);
+      for (const key of ALL_APP_KEYS) {
+        try {
+          localStorage.setItem(key, serialized);
+        } catch {}
+      }
+    }
+
+    function loadLiveHosts() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(LIVE_STORAGE_KEY));
+        return Array.isArray(raw) ? raw : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLiveHosts(hosts) {
+      try {
+        localStorage.setItem(LIVE_STORAGE_KEY, JSON.stringify(hosts));
+      } catch {}
     }
 
     function normalizeUrl(raw) {
@@ -708,8 +826,8 @@
     const rtProgressBar = document.getElementById('rtProgressBar');
     let launchTimer = null;
 
-    function launchViaRT(app) {
-      const taggedUrl = tagUrlWithRT(app.url);
+    function launchViaRT(url) {
+      const taggedUrl = tagUrlWithRT(url);
       if (!taggedUrl) return;
 
       rtProgressBar.style.transition = 'none';
@@ -733,7 +851,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'app-card';
-      btn.onclick = () => launchViaRT(app);
+      btn.onclick = () => launchViaRT(app.url);
 
       const icon = document.createElement('div');
       icon.className = 'app-icon';
@@ -758,6 +876,83 @@
       return String(str).replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
+    }
+
+    function renderLiveStrip() {
+      const strip = document.getElementById('liveStrip');
+      const liveList = document.getElementById('liveList');
+      const hosts = loadLiveHosts().filter(h => h && h.isLive !== false);
+
+      strip.innerHTML = '';
+      liveList.innerHTML = '';
+
+      if (!hosts.length) {
+        strip.classList.remove('show');
+        return;
+      }
+
+      strip.classList.add('show');
+
+      hosts.forEach(host => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'live-pill';
+        pill.onclick = () => launchViaRT(host.url);
+
+        const tag = document.createElement('span');
+        tag.className = 'live-tag';
+        tag.textContent = 'LIVE';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'live-avatar-wrap';
+
+        const avatar = document.createElement('img');
+        avatar.className = 'live-avatar';
+        avatar.src = host.avatar || 'https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/ec565a27-7774-4b4c-94cf-10bf645122ba.png';
+        avatar.alt = host.name || 'Live';
+        avatar.onerror = function() {
+          this.src = 'https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/ec565a27-7774-4b4c-94cf-10bf645122ba.png';
+        };
+
+        const logo = document.createElement('img');
+        logo.className = 'live-app-logo';
+        logo.src = host.appLogo || 'https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/ec565a27-7774-4b4c-94cf-10bf645122ba.png';
+        logo.alt = host.appName || 'App';
+        logo.onerror = function() {
+          this.style.display = 'none';
+        };
+
+        wrap.append(avatar, logo);
+
+        const name = document.createElement('div');
+        name.className = 'live-name';
+        name.textContent = host.name || 'Live';
+
+        pill.append(tag, wrap, name);
+        strip.appendChild(pill);
+
+        const row = document.createElement('div');
+        row.className = 'admin-item';
+        row.innerHTML = `
+          <div class="admin-item-left">
+            <div class="mini-icon"><img src="${escapeText(avatar.src)}" alt="" /></div>
+            <div class="admin-meta">
+              <strong>${escapeText(host.name)} • LIVE</strong>
+              <span>${escapeText(host.url)}</span>
+            </div>
+          </div>
+        `;
+        const del = document.createElement('button');
+        del.className = 'btn';
+        del.textContent = 'মুছুন';
+        del.onclick = () => {
+          const next = loadLiveHosts().filter(item => item.id !== host.id);
+          saveLiveHosts(next);
+          renderLiveStrip();
+        };
+        row.appendChild(del);
+        liveList.appendChild(row);
+      });
     }
 
     function renderAll() {
@@ -805,6 +1000,8 @@
         row.append(left, del);
         adminList.appendChild(row);
       });
+
+      renderLiveStrip();
     }
 
     function addApp({ name, url, iconHtml, target }) {
@@ -823,6 +1020,59 @@
       return true;
     }
 
+    function addLiveHost({ name, url, avatar, appLogo, appName }) {
+      const cleanUrl = normalizeUrl(url);
+      if (!cleanUrl) return false;
+      const domain = new URL(cleanUrl).hostname.replace(/^www\./, '');
+      const hosts = loadLiveHosts();
+      hosts.unshift({
+        id: 'live-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        name: (name || domain).trim(),
+        appName: (appName || domain).trim(),
+        url: cleanUrl,
+        avatar: normalizeUrl(avatar) || '',
+        appLogo: normalizeUrl(appLogo) || (new URL(cleanUrl).origin + '/favicon.ico'),
+        isLive: true
+      });
+      saveLiveHosts(hosts);
+      renderLiveStrip();
+      return true;
+    }
+
+    async function tryFetchLiveFeed(baseUrl) {
+      const origin = new URL(baseUrl).origin;
+      const candidates = [
+        origin + '/live.json',
+        origin + '/api/live',
+        origin + '/live-users.json'
+      ];
+      for (const feed of candidates) {
+        try {
+          const res = await fetch(feed, { mode: 'cors' });
+          if (!res.ok) continue;
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : (Array.isArray(data.live) ? data.live : []);
+          if (list.length) {
+            let added = 0;
+            for (const item of list) {
+              if (item && (item.name || item.username)) {
+                addLiveHost({
+                  name: item.name || item.username,
+                  url: item.url || item.roomUrl || baseUrl,
+                  avatar: item.avatar || item.photo || '',
+                  appLogo: item.appLogo || (origin + '/favicon.ico'),
+                  appName: item.appName || new URL(baseUrl).hostname
+                });
+                added++;
+              }
+            }
+            if (added) return added;
+          }
+        } catch {}
+      }
+      return 0;
+    }
+
     function appendChat(role, text) {
       const log = document.getElementById('chatLog');
       const div = document.createElement('div');
@@ -832,17 +1082,42 @@
       log.scrollTop = log.scrollHeight;
     }
 
-    document.getElementById('aiSendBtn').onclick = () => {
+    document.getElementById('aiSendBtn').onclick = async () => {
       const prompt = document.getElementById('aiPrompt').value.trim();
       if (!prompt) return;
       appendChat('user', prompt);
 
+      const isLiveMode = /(?:লাইভ|live)/i.test(prompt);
+      const urls = prompt.match(/https?:\/\/[^\s"'<>]+/gi) || [];
       const nameMatch = prompt.match(/(?:নাম|name)\s*[:：]\s*(.+)/i);
-      const urlMatch = prompt.match(/https?:\/\/[^\s"'<>]+/i);
+      const avatarMatch = prompt.match(/(?:ছবি|avatar|profile)\s*[:：]\s*(https?:\/\/[^\s"'<>]+)/i);
+      const logoMatch = prompt.match(/(?:লোগো|logo|icon)\s*[:：]\s*(https?:\/\/[^\s"'<>]+)/i);
       const htmlMatch = prompt.match(/<(?:img|svg)[\s\S]*?(?:\/>|<\/svg>)/i);
 
-      const name = nameMatch ? nameMatch[1].split('\n')[0].trim() : (urlMatch ? new URL(urlMatch[0]).hostname.replace(/^www\./, '') : '');
-      const url = urlMatch ? urlMatch[0] : '';
+      if (isLiveMode && urls.length) {
+        const targetUrl = urls[0];
+        const fetchedCount = await tryFetchLiveFeed(targetUrl);
+        if (fetchedCount > 0) {
+          appendChat('ai', `${targetUrl} থেকে ${fetchedCount} জন লাইভ প্রোফাইল হোম পেইজে যুক্ত হয়েছে।`);
+          document.getElementById('aiPrompt').value = '';
+          return;
+        }
+
+        const hostName = nameMatch ? nameMatch[1].split('\n')[0].trim() : new URL(targetUrl).hostname.replace(/^www\./, '');
+        const avatar = avatarMatch ? avatarMatch[1] : (urls[1] || '');
+        const appLogo = logoMatch ? logoMatch[1] : '';
+
+        if (addLiveHost({ name: hostName, url: targetUrl, avatar, appLogo })) {
+          appendChat('ai', `ডোমেইন থেকে সরাসরি ফিড না পাওয়ায় "${hostName}" কে LIVE হিসেবে হোম পেইজে যুক্ত করা হয়েছে।`);
+          document.getElementById('aiPrompt').value = '';
+        } else {
+          appendChat('ai', 'বৈধ লাইভ লিংক দাও।');
+        }
+        return;
+      }
+
+      const name = nameMatch ? nameMatch[1].split('\n')[0].trim() : (urls[0] ? new URL(urls[0]).hostname.replace(/^www\./, '') : '');
+      const url = urls[0] || '';
       const iconHtml = htmlMatch ? htmlMatch[0] : '';
 
       if (addApp({ name, url, iconHtml, target: 'rt' })) {
@@ -851,6 +1126,19 @@
       } else {
         appendChat('ai', 'নাম বা বৈধ লিংক দাও।');
       }
+    };
+
+    document.getElementById('syncLiveBtn').onclick = async () => {
+      const hosts = loadLiveHosts();
+      if (!hosts.length) {
+        appendChat('ai', 'সিঙ্ক করার মতো কোনো লাইভ ডোমেইন নেই।');
+        return;
+      }
+      let total = 0;
+      for (const h of hosts) {
+        total += await tryFetchLiveFeed(h.url);
+      }
+      appendChat('ai', `Live Sync সম্পন্ন। নতুন পাওয়া লাইভ এন্ট্রি: ${total}`);
     };
 
     document.getElementById('manualAddBtn').onclick = () => {
@@ -867,11 +1155,50 @@
     };
 
     document.getElementById('exportBtn').onclick = () => {
-      const blob = new Blob([JSON.stringify(loadApps(), null, 2)], { type: 'application/json' });
+      const payload = { apps: loadApps(), liveHosts: loadLiveHosts() };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'rt-apps.json';
+      a.download = 'rt-backup.json';
       a.click();
+    };
+
+    const importFile = document.getElementById('importFile');
+    document.getElementById('importBtn').onclick = () => importFile.click();
+    importFile.onchange = async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        const incomingApps = Array.isArray(data) ? data : (Array.isArray(data.apps) ? data.apps : []);
+        const current = loadApps();
+        const merged = [...current];
+        const seen = new Set(current.map(a => a.target + '|' + a.url.toLowerCase() + '|' + a.name.toLowerCase()));
+
+        for (const item of incomingApps) {
+          const norm = normalizeRecord(item);
+          if (!norm) continue;
+          const sig = norm.target + '|' + norm.url.toLowerCase() + '|' + norm.name.toLowerCase();
+          if (!seen.has(sig)) {
+            seen.add(sig);
+            merged.push(norm);
+          }
+        }
+        saveApps(merged);
+
+        if (Array.isArray(data.liveHosts)) {
+          const currentLive = loadLiveHosts();
+          const liveMerged = [...currentLive, ...data.liveHosts.filter(Boolean)];
+          saveLiveHosts(liveMerged);
+        }
+
+        renderAll();
+        appendChat('ai', 'ব্যাকআপ JSON সফলভাবে ইমপোর্ট হয়েছে।');
+      } catch {
+        appendChat('ai', 'JSON ফাইলটি ঠিকমতো পড়া যায়নি।');
+      }
+      importFile.value = '';
     };
 
     const rtOverlay = document.getElementById('rtOverlay');
@@ -891,6 +1218,7 @@
 
     document.getElementById('closeAdmin').onclick = () => adminOverlay.classList.remove('open');
     window.addEventListener('hashchange', checkAdminRoute);
+    window.addEventListener('storage', renderAll);
 
     renderAll();
     checkAdminRoute();
