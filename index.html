@@ -33,7 +33,7 @@
         radial-gradient(circle at 50% 100%, rgba(20, 184, 166, 0.14), transparent 48%),
         var(--bg);
       color: var(--text);
-      padding: 18px 14px 96px;
+      padding: 18px 14px 110px;
     }
 
     .container {
@@ -60,6 +60,7 @@
       -webkit-text-fill-color: transparent;
     }
 
+    /* Tactile Pill-Shaped RT Button */
     .rt-btn {
       position: fixed;
       top: 14px;
@@ -399,65 +400,91 @@
       white-space: nowrap;
     }
 
-    .rt-viewer {
+    /* Clean 2s RT Loading Animation (No extra text) */
+    .rt-splash {
       position: fixed;
       inset: 0;
-      z-index: 120;
+      z-index: 200;
       display: none;
-      flex-direction: column;
-      background: var(--bg);
-    }
-
-    .rt-viewer.open {
-      display: flex;
-    }
-
-    .rt-viewer-bar {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(155, 92, 255, 0.36), transparent 55%),
+        rgba(6, 7, 12, 0.97);
+      backdrop-filter: blur(8px);
+    }
+
+    .rt-splash.show {
+      display: flex;
+    }
+
+    .rt-splash-card {
+      width: 100%;
+      max-width: 240px;
+      padding: 28px 20px;
+      border-radius: 28px;
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      border: 1.5px solid rgba(245, 185, 66, 0.7);
+      text-align: center;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.7);
     }
 
-    .rt-viewer-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
+    .rt-ring-wrap {
+      position: relative;
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
     }
 
-    .rt-viewer-avatar {
-      width: 28px;
-      height: 28px;
+    .rt-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: var(--gold);
+      border-right-color: var(--pink);
+      animation: rtSpin 0.9s linear infinite;
+    }
+
+    @keyframes rtSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .rt-splash-avatar {
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1px solid rgba(245, 185, 66, 0.75);
-      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.75);
     }
 
-    .rt-viewer-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .rt-splash-brand {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, var(--gold), var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .rt-viewer-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .rt-viewer iframe {
-      flex: 1;
+    .rt-progress {
       width: 100%;
-      border: 0;
-      background: #0b0e17;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .rt-progress-bar {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--pink), var(--purple));
+      transition: width 2s linear;
     }
   </style>
 </head>
@@ -530,24 +557,23 @@
     </div>
   </div>
 
-  <!-- Fullscreen In-App RT Viewer -->
-  <div class="rt-viewer" id="rtViewer">
-    <div class="rt-viewer-bar">
-      <div class="rt-viewer-left">
-        <img class="rt-viewer-avatar" src="https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/ec565a27-7774-4b4c-94cf-10bf645122ba.png" alt="RT" onerror="this.style.display='none';" />
-        <div class="rt-viewer-title" id="rtViewerTitle">RT</div>
+  <!-- Clean 2s RT Loading Splash -->
+  <div class="rt-splash" id="rtSplash">
+    <div class="rt-splash-card">
+      <div class="rt-ring-wrap">
+        <div class="rt-ring"></div>
+        <img class="rt-splash-avatar" src="https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/ec565a27-7774-4b4c-94cf-10bf645122ba.png" alt="RT" onerror="this.style.display='none';" />
       </div>
-      <div class="rt-viewer-actions">
-        <button class="btn" id="rtReloadBtn" type="button">রিলোড</button>
-        <a class="btn" id="rtExternalBtn" href="#" target="_blank" rel="noopener noreferrer">বাইরে</a>
-        <button class="btn btn-primary" id="rtCloseViewerBtn" type="button">RT-তে ফিরুন</button>
+      <div class="rt-splash-brand">RT</div>
+      <div class="rt-progress">
+        <div class="rt-progress-bar" id="rtProgressBar"></div>
       </div>
     </div>
-    <iframe id="rtFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
   </div>
 
   <script>
     const STORAGE_KEY = 'rt_apps_v2';
+    const LEGACY_KEYS = ['bayzid_hub_apps_v1', 'rt_apps_v1'];
 
     const seedApps = [
       {
@@ -559,10 +585,51 @@
       }
     ];
 
+    function normalizeRecord(item) {
+      if (!item || !item.name || !item.url) return null;
+      let target = item.target;
+      if (target !== 'home' && target !== 'rt') {
+        target = item.addedByAi ? 'rt' : 'home';
+      }
+      return {
+        id: item.id || ('app-' + Math.random().toString(36).slice(2, 8)),
+        name: String(item.name).trim(),
+        url: String(item.url).trim(),
+        iconHtml: String(item.iconHtml || ''),
+        target
+      };
+    }
+
     function loadApps() {
       try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return Array.isArray(raw) ? raw : seedApps;
+        const currentRaw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (Array.isArray(currentRaw) && currentRaw.length) {
+          return currentRaw.map(normalizeRecord).filter(Boolean);
+        }
+
+        // Recover apps saved under previous storage keys
+        const merged = [];
+        const seen = new Set();
+        for (const key of LEGACY_KEYS) {
+          const oldRaw = JSON.parse(localStorage.getItem(key));
+          if (Array.isArray(oldRaw)) {
+            for (const item of oldRaw) {
+              const norm = normalizeRecord(item);
+              if (!norm) continue;
+              const sig = norm.target + '|' + norm.url.toLowerCase();
+              if (!seen.has(sig)) {
+                seen.add(sig);
+                merged.push(norm);
+              }
+            }
+          }
+        }
+
+        if (merged.length) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+          return merged;
+        }
+        return seedApps;
       } catch {
         return seedApps;
       }
@@ -581,6 +648,20 @@
         return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
       } catch {
         return '';
+      }
+    }
+
+    function tagUrlWithRT(rawUrl) {
+      const clean = normalizeUrl(rawUrl);
+      if (!clean) return '';
+      try {
+        const u = new URL(clean);
+        if (!u.searchParams.has('utm_source')) {
+          u.searchParams.set('utm_source', 'RT');
+        }
+        return u.href;
+      } catch {
+        return clean;
       }
     }
 
@@ -623,36 +704,36 @@
       }
     }
 
-    const rtViewer = document.getElementById('rtViewer');
-    const rtFrame = document.getElementById('rtFrame');
-    const rtViewerTitle = document.getElementById('rtViewerTitle');
-    const rtExternalBtn = document.getElementById('rtExternalBtn');
+    const rtSplash = document.getElementById('rtSplash');
+    const rtProgressBar = document.getElementById('rtProgressBar');
+    let launchTimer = null;
 
-    function openInRT(app) {
-      const cleanUrl = normalizeUrl(app.url);
-      if (!cleanUrl) return;
-      rtViewerTitle.textContent = app.name || 'RT';
-      rtExternalBtn.href = cleanUrl;
-      rtFrame.src = cleanUrl;
-      rtViewer.classList.add('open');
+    function launchViaRT(app) {
+      const taggedUrl = tagUrlWithRT(app.url);
+      if (!taggedUrl) return;
+
+      rtProgressBar.style.transition = 'none';
+      rtProgressBar.style.width = '0%';
+      rtSplash.classList.add('show');
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          rtProgressBar.style.transition = 'width 2s linear';
+          rtProgressBar.style.width = '100%';
+        });
+      });
+
+      clearTimeout(launchTimer);
+      launchTimer = setTimeout(() => {
+        window.location.href = taggedUrl;
+      }, 2000);
     }
-
-    document.getElementById('rtReloadBtn').onclick = () => {
-      if (rtFrame.src && rtFrame.src !== 'about:blank') {
-        rtFrame.src = rtFrame.src;
-      }
-    };
-
-    document.getElementById('rtCloseViewerBtn').onclick = () => {
-      rtViewer.classList.remove('open');
-      rtFrame.src = 'about:blank';
-    };
 
     function buildCard(app, showRtBadge = false) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'app-card';
-      btn.onclick = () => openInRT(app);
+      btn.onclick = () => launchViaRT(app);
 
       const icon = document.createElement('div');
       icon.className = 'app-icon';
