@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>RT</title>
   <style>
     :root {
-      --bg: #06070c;
-      --surface: #101320;
-      --surface-2: #171c2e;
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f5f7ff;
-      --muted: #9aa4bf;
+      --bg: #0b0d18;
+      --surface: #15192d;
+      --surface-2: #1f2540;
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #f8faff;
+      --muted: #b6c0de;
       --gold: #f5b942;
       --purple: #9b5cff;
       --pink: #ff4fa3;
@@ -29,10 +29,10 @@
       min-height: 100dvh;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(155, 92, 255, 0.18), transparent 42%),
-        radial-gradient(circle at 85% 20%, rgba(255, 79, 163, 0.14), transparent 42%),
-        radial-gradient(circle at 50% 100%, rgba(20, 184, 166, 0.14), transparent 48%),
-        var(--bg);
+        radial-gradient(circle at 12% 8%, rgba(155, 92, 255, 0.34), transparent 45%),
+        radial-gradient(circle at 88% 16%, rgba(255, 79, 163, 0.28), transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(20, 184, 166, 0.26), transparent 52%),
+        linear-gradient(180deg, #111426 0%, #0a0c16 100%);
       color: var(--text);
       padding: 18px 14px 110px;
     }
@@ -45,20 +45,114 @@
     .topbar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding-right: 112px;
       min-height: 46px;
     }
 
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .menu-dots-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 185, 66, 0.55);
+      background: rgba(21, 25, 45, 0.94);
+      color: var(--gold);
+      font-size: 1.05rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .menu-dots-btn:active {
+      transform: scale(0.92);
+    }
+
+    .menu-dots-btn:hover {
+      border-color: var(--pink);
+      color: #fff;
+    }
+
     .brand h1 {
       margin: 0;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       letter-spacing: 1px;
       background: linear-gradient(90deg, var(--gold), var(--pink), var(--purple));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 38px 11px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(21, 25, 45, 0.92);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1rem;
+      cursor: pointer;
+      display: none;
+      padding: 4px 6px;
+    }
+
+    .search-clear.show {
+      display: block;
+    }
+
+    .search-results {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(16, 20, 38, 0.92);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+    }
+
+    .search-results.show {
+      display: flex;
+    }
+
+    .search-empty {
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 8px;
     }
 
     .rt-btn {
@@ -71,8 +165,8 @@
       gap: 8px;
       padding: 5px 14px 5px 6px;
       border-radius: 999px;
-      border: 1.5px solid rgba(245, 185, 66, 0.85);
-      background: linear-gradient(135deg, #2b184a 0%, #6d28d9 52%, #db2777 100%);
+      border: 1.5px solid rgba(245, 185, 66, 0.9);
+      background: linear-gradient(135deg, #3b1d66 0%, #7c3aed 52%, #ec4899 100%);
       color: #fff;
       font-weight: 800;
       font-size: 0.95rem;
@@ -80,7 +174,7 @@
       cursor: pointer;
       box-shadow:
         0 8px 22px rgba(0, 0, 0, 0.55),
-        0 0 16px rgba(155, 92, 255, 0.45),
+        0 0 18px rgba(155, 92, 255, 0.55),
         inset 0 1px 0 rgba(255, 255, 255, 0.35);
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
@@ -95,7 +189,7 @@
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
       background: rgba(0, 0, 0, 0.35);
       display: grid;
       place-items: center;
@@ -120,6 +214,36 @@
       margin-left: -2px;
     }
 
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 12px;
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      flex: 0 0 auto;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      color: #fff;
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.65), rgba(236, 72, 153, 0.65));
+    }
+
     .live-strip {
       display: none;
       gap: 12px;
@@ -139,15 +263,15 @@
     .live-pill {
       position: relative;
       flex: 0 0 auto;
-      width: 82px;
+      width: 84px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
       padding: 8px 6px;
       border-radius: 18px;
-      background: var(--surface);
-      border: 1px solid rgba(255, 46, 99, 0.45);
+      background: linear-gradient(180deg, rgba(255, 46, 99, 0.16), var(--surface));
+      border: 1px solid rgba(255, 46, 99, 0.55);
       color: var(--text);
       cursor: pointer;
     }
@@ -166,7 +290,7 @@
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      background: #0b0e17;
+      background: #121629;
       display: block;
     }
 
@@ -227,13 +351,14 @@
       gap: 9px;
       padding: 15px 8px 12px;
       border-radius: 18px;
-      background: var(--surface);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), var(--surface));
       border: 1px solid var(--border);
       color: var(--text);
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
       overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
 
     .app-card:active {
@@ -242,6 +367,7 @@
 
     .app-card:hover {
       border-color: var(--gold);
+      box-shadow: 0 12px 28px rgba(155, 92, 255, 0.25);
     }
 
     .app-icon {
@@ -283,15 +409,48 @@
       font-size: 0.66rem;
       padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(20, 184, 166, 0.16);
+      background: rgba(20, 184, 166, 0.18);
       color: #5eead4;
-      border: 1px solid rgba(20, 184, 166, 0.35);
+      border: 1px solid rgba(20, 184, 166, 0.38);
+    }
+
+    .badge-tg {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .empty-grid {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 22px 12px;
+      border-radius: 16px;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .rt-banner-slot {
+      width: 100%;
+      min-height: 150px;
+      border-radius: 18px;
+      border: 1.5px dashed rgba(245, 185, 66, 0.45);
+      background: linear-gradient(135deg, rgba(155, 92, 255, 0.14), rgba(255, 79, 163, 0.1));
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .rt-banner-slot img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      display: block;
     }
 
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(6, 8, 18, 0.82);
       display: none;
       z-index: 80;
       padding: 14px;
@@ -305,10 +464,11 @@
     .panel {
       max-width: 720px;
       margin: 24px auto;
-      background: var(--surface);
+      background: linear-gradient(180deg, #1a1f38 0%, var(--surface) 100%);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
     .panel-head {
@@ -366,8 +526,169 @@
       color: #fff;
     }
 
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu-action-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+
+    .menu-action-card:active {
+      transform: scale(0.98);
+    }
+
+    .menu-action-card:hover {
+      border-color: var(--gold);
+    }
+
+    .menu-action-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .menu-action-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: rgba(155, 92, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .menu-action-icon svg,
+    .menu-action-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .menu-action-meta strong {
+      display: block;
+      font-size: 0.94rem;
+    }
+
+    .menu-action-meta span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .referral-box {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(10, 13, 25, 0.75);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .referral-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .referral-badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(245, 185, 66, 0.16);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .payout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .payout-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .payout-method-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 8px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+
+    .payout-method-btn.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(245, 185, 66, 0.45);
+      background: rgba(155, 92, 255, 0.18);
+    }
+
+    .payout-method-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: #0d1020;
+    }
+
+    .payout-method-logo svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .payout-method-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .saved-payout-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(20, 184, 166, 0.42);
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
     .ai-box {
-      background: var(--bg);
+      background: rgba(10, 13, 25, 0.72);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px;
@@ -407,8 +728,8 @@
     }
 
     .msg.user {
-      background: rgba(155, 92, 255, 0.2);
-      border: 1px solid rgba(155, 92, 255, 0.4);
+      background: rgba(155, 92, 255, 0.24);
+      border: 1px solid rgba(155, 92, 255, 0.45);
       align-self: flex-end;
     }
 
@@ -418,11 +739,11 @@
       align-self: flex-start;
     }
 
-    textarea, input {
+    textarea, input, select {
       width: 100%;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: #070911;
+      background: #0d1020;
       color: var(--text);
       padding: 10px 12px;
       font-size: 0.88rem;
@@ -430,7 +751,7 @@
       outline: none;
     }
 
-    textarea:focus, input:focus {
+    textarea:focus, input:focus, select:focus {
       border-color: var(--teal);
     }
 
@@ -463,6 +784,12 @@
       border-radius: 14px;
       background: var(--surface-2);
       border: 1px solid var(--border);
+    }
+
+    .admin-item-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .admin-item-left {
@@ -513,6 +840,121 @@
       white-space: nowrap;
     }
 
+    .viewer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: none;
+      flex-direction: column;
+      background: #070912;
+    }
+
+    .viewer-overlay.open {
+      display: flex;
+    }
+
+    .viewer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(21, 25, 45, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .viewer-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .viewer-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .viewer-frame-wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      background: #0b0d18;
+    }
+
+    .viewer-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #fff;
+    }
+
+    .viewer-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(155, 92, 255, 0.24), transparent 55%),
+        #0b0d18;
+      z-index: 5;
+    }
+
+    .viewer-fallback.show {
+      display: flex;
+    }
+
+    .viewer-fallback-card {
+      max-width: 380px;
+      width: 100%;
+      padding: 22px 18px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1.5px solid rgba(245, 185, 66, 0.65);
+      text-align: center;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.65);
+    }
+
+    .viewer-fallback-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--gold);
+    }
+
+    .viewer-fallback-card p {
+      margin: 0 0 16px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .viewer-fallback-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .viewer-hint {
+      padding: 8px 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: #101426;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .rt-splash {
       position: fixed;
       inset: 0;
@@ -523,7 +965,7 @@
       padding: 20px;
       background:
         radial-gradient(circle at 50% 42%, rgba(155, 92, 255, 0.36), transparent 55%),
-        rgba(6, 7, 12, 0.97);
+        rgba(10, 12, 22, 0.96);
       backdrop-filter: blur(8px);
     }
 
@@ -598,6 +1040,13 @@
       background: linear-gradient(90deg, var(--gold), var(--pink), var(--purple));
       transition: width 2s linear;
     }
+
+    .toast-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #5eead4;
+      min-height: 18px;
+    }
   </style>
 </head>
 <body>
@@ -612,15 +1061,154 @@
   <div class="container">
     <div class="topbar">
       <div class="brand">
+        <button class="menu-dots-btn" id="menuDotsBtn" type="button" aria-label="Menu" title="Menu">⋮</button>
         <h1>RT</h1>
       </div>
+    </div>
+
+    <div class="search-wrap">
+      <input class="search-input" id="searchInput" type="search" placeholder="Search RT apps or links..." autocomplete="off" />
+      <button class="search-clear" id="searchClear" type="button" aria-label="Clear">✕</button>
+    </div>
+
+    <div class="search-results" id="searchResults"></div>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-pill active" data-filter="all" type="button">All</button>
+      <button class="filter-pill" data-filter="apps" type="button">Apps</button>
+      <button class="filter-pill" data-filter="channels" type="button">Channels</button>
     </div>
 
     <div class="live-strip" id="liveStrip"></div>
     <div class="grid" id="homeGrid"></div>
   </div>
 
-  <!-- RT Drawer (Only AI-added apps) -->
+  <!-- Three-Dots Menu Overlay -->
+  <div class="overlay" id="menuOverlay">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>RT Menu</h2>
+        <button class="btn" id="closeMenu" type="button">Close</button>
+      </div>
+
+      <div class="menu-list">
+        <button class="menu-action-card" id="openBotMenuBtn" type="button">
+          <div class="menu-action-left">
+            <div class="menu-action-icon" id="menuBotIcon"></div>
+            <div class="menu-action-meta">
+              <strong>Telegram Bot</strong>
+              <span>@RT_app_help_bot</span>
+            </div>
+          </div>
+          <span class="badge badge-tg">Open</span>
+        </button>
+
+        <button class="menu-action-card" id="openReferralMenuBtn" type="button">
+          <div class="menu-action-left">
+            <div class="menu-action-icon" id="menuRefIcon"></div>
+            <div class="menu-action-meta">
+              <strong>Referral Link</strong>
+              <span>Generate, copy &amp; share invite link</span>
+            </div>
+          </div>
+          <span class="badge">Invite</span>
+        </button>
+
+        <button class="menu-action-card" id="openAdsMenuBtn" type="button">
+          <div class="menu-action-left">
+            <div class="menu-action-icon" id="menuAdsIcon"></div>
+            <div class="menu-action-meta">
+              <strong>Watch Ads &amp; Earn</strong>
+              <span>Coming soon</span>
+            </div>
+          </div>
+          <span class="badge">Soon</span>
+        </button>
+
+        <button class="menu-action-card" id="openWithdrawMenuBtn" type="button">
+          <div class="menu-action-left">
+            <div class="menu-action-icon" id="menuWithdrawIcon"></div>
+            <div class="menu-action-meta">
+              <strong>Withdraw</strong>
+              <span>Setup bKash, Nagad, Rocket, PhonePe, Google Pay, Binance, Local Bank</span>
+            </div>
+          </div>
+          <span class="badge">Setup</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Referral Link Modal -->
+  <div class="overlay" id="referralOverlay">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Referral Link</h2>
+        <button class="btn" id="closeReferral" type="button">Back</button>
+      </div>
+
+      <div class="referral-box">
+        <div class="referral-code-row">
+          <span class="referral-badge" id="referralCodeBadge">CODE: RT-XXXX</span>
+          <button class="btn" id="regenerateRefBtn" type="button">New Code</button>
+        </div>
+        <input id="referralLinkInput" type="text" readonly />
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="copyRefBtn" type="button">Copy Link</button>
+          <button class="btn" id="shareRefBtn" type="button">Share</button>
+        </div>
+        <div class="toast-note" id="refToast"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Watch Ads & Earn Modal (Placeholder for future integration) -->
+  <div class="overlay" id="adsOverlay">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Watch Ads &amp; Earn</h2>
+        <button class="btn" id="closeAds" type="button">Back</button>
+      </div>
+
+      <div class="referral-box">
+        <strong style="display:block;font-size:0.96rem;margin-bottom:6px;">Ad Rewards Module</strong>
+        <p style="margin:0;font-size:0.86rem;color:var(--muted);line-height:1.5;">
+          This feature will be integrated in a future update. Stay tuned for ad campaigns and reward tracking.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Withdraw Setup Modal -->
+  <div class="overlay" id="withdrawOverlay">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Withdraw Setup</h2>
+        <button class="btn" id="closeWithdraw" type="button">Back</button>
+      </div>
+
+      <div class="section-label">Select Payment Method</div>
+      <div class="payout-grid" id="payoutGrid"></div>
+
+      <div class="saved-payout-card" id="savedPayoutSummary">No withdrawal method saved yet.</div>
+
+      <div class="section-label" id="payoutFormTitle">Method Setup</div>
+      <div class="row two">
+        <input id="payoutAccountName" type="text" placeholder="Account Holder Name" />
+        <input id="payoutAccountNumber" type="text" placeholder="Account Number / Wallet / IBAN" />
+      </div>
+      <div class="row" id="payoutExtraRow" style="display:none;">
+        <input id="payoutExtraField" type="text" placeholder="Bank Name / Network / Branch (Optional)" />
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="savePayoutBtn" type="button">Save Method</button>
+        <button class="btn" id="clearPayoutBtn" type="button">Clear</button>
+      </div>
+      <div class="toast-note" id="payoutToast"></div>
+    </div>
+  </div>
+
+  <!-- RT Drawer (Blank Banner Slot + Only AI-added apps) -->
   <div class="overlay" id="rtOverlay">
     <div class="panel">
       <div class="panel-head">
@@ -628,8 +1216,11 @@
           <img class="rt-head-avatar" src="https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/ec565a27-7774-4b4c-94cf-10bf645122ba.png" alt="RT" onerror="this.style.display='none';" />
           <h2>RT</h2>
         </div>
-        <button class="btn" id="closeRt">বন্ধ</button>
+        <button class="btn" id="closeRt" type="button">Close</button>
       </div>
+
+      <div class="rt-banner-slot" id="rtBannerSlot"></div>
+
       <div class="grid" id="rtGrid"></div>
     </div>
   </div>
@@ -640,55 +1231,95 @@
       <div class="panel-head">
         <h2>Admin</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn" id="syncLiveBtn">Live Sync</button>
-          <button class="btn" id="exportBtn">JSON</button>
-          <button class="btn" id="importBtn">Import</button>
+          <button class="btn" id="syncLiveBtn" type="button">Live Sync</button>
+          <button class="btn" id="exportBtn" type="button">JSON</button>
+          <button class="btn" id="importBtn" type="button">Import</button>
           <input type="file" id="importFile" accept="application/json" style="display:none;" />
-          <button class="btn" id="closeAdmin">বন্ধ</button>
+          <button class="btn" id="closeAdmin" type="button">Close</button>
         </div>
       </div>
 
-      <!-- 1. Separate AI for RT Apps -->
-      <div class="section-label">AI — RT অ্যাপ যোগ</div>
+      <div class="section-label">RT Drawer Banner / Image</div>
+      <div class="row two">
+        <input id="bannerUrlInput" type="url" placeholder="https://..." />
+        <button class="btn" id="saveBannerBtn" type="button">Save Banner</button>
+      </div>
+
+      <div class="section-label">AI — Add RT App</div>
       <div class="ai-box">
         <div class="chat-log" id="rtChatLog">
-          <div class="msg ai">শুধু RT বাটনের ড্রয়ারে অ্যাপ যোগ করতে নাম, লিংক ও আইকন HTML (বা ছবির লিংক) দাও।</div>
+          <div class="msg ai">Provide name, link, and icon HTML (or image URL) to add an app to RT.</div>
         </div>
-        <textarea id="rtAiPrompt" rows="3" placeholder="নাম: App&#10;লিংক: https://...&#10;আইকন: <img src=&quot;...&quot; />"></textarea>
+        <textarea id="rtAiPrompt" rows="3" placeholder="Name: App&#10;URL: https://..."></textarea>
         <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end;">
-          <button class="btn btn-primary" id="rtAiSendBtn">RT-তে AI যোগ</button>
+          <button class="btn btn-primary" id="rtAiSendBtn" type="button">Add to RT via AI</button>
         </div>
       </div>
 
-      <!-- 2. Separate AI for Live Hosts -->
-      <div class="section-label section-label-live">AI — Live হোস্ট যোগ</div>
+      <div class="section-label section-label-live">AI — Add Live Host</div>
       <div class="ai-box ai-box-live">
         <div class="chat-log" id="liveChatLog">
-          <div class="msg ai">হোম পেইজের লাইভ স্ট্রিপে হোস্ট যোগ করতে লিংক, নাম, ছবি ও লোগো (বা JSON ফিড) দাও।</div>
+          <div class="msg ai">Provide URL, name, avatar, and logo to add a host to the home live strip.</div>
         </div>
-        <textarea id="liveAiPrompt" rows="3" placeholder="লিংক: https://demoapp.com/&#10;নাম: Nabila&#10;ছবি: https://.../avatar.png&#10;লোগো: https://.../logo.png"></textarea>
+        <textarea id="liveAiPrompt" rows="3" placeholder="URL: https://...&#10;Name: Host&#10;Avatar: https://..."></textarea>
         <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end;">
-          <button class="btn btn-live" id="liveAiSendBtn">Live AI যোগ</button>
+          <button class="btn btn-live" id="liveAiSendBtn" type="button">Add Live via AI</button>
         </div>
       </div>
 
-      <div class="section-label">হোম অ্যাপ (ম্যানুয়াল)</div>
+      <div class="section-label">Add / Edit App (Manual)</div>
       <div class="row two">
-        <input id="manualName" type="text" placeholder="নাম" />
+        <input id="manualName" type="text" placeholder="Name" />
         <input id="manualUrl" type="url" placeholder="https://..." />
       </div>
+      <div class="row two">
+        <select id="manualTarget">
+          <option value="home">HOME</option>
+          <option value="rt">RT Drawer</option>
+        </select>
+        <button class="btn" id="cancelEditBtn" type="button" style="display:none;">Cancel Edit</button>
+      </div>
       <div class="row">
-        <textarea id="manualIconHtml" rows="2" placeholder="আইকন HTML (ঐচ্ছিক)"></textarea>
+        <textarea id="manualIconHtml" rows="2" placeholder="Icon HTML (optional)"></textarea>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
-          <button class="btn" id="manualAddBtn">হোমে যোগ</button>
+          <button class="btn" id="manualAddBtn" type="button">Save App</button>
         </div>
       </div>
 
-      <div class="section-label">সংরক্ষিত অ্যাপ</div>
+      <div class="section-label">Saved Apps</div>
       <div class="admin-list" id="adminList"></div>
 
-      <div class="section-label section-label-live">লাইভ প্রোফাইলসমূহ (হোম পেইজে)</div>
+      <div class="section-label section-label-live">Live Profiles (Home Strip)</div>
       <div class="admin-list" id="liveList"></div>
+    </div>
+  </div>
+
+  <!-- In-App Iframe Viewer -->
+  <div class="viewer-overlay" id="viewerOverlay">
+    <div class="viewer-bar">
+      <button class="btn" id="viewerBackBtn" type="button">← RT</button>
+      <div class="viewer-title" id="viewerTitle">RT</div>
+      <div class="viewer-actions">
+        <button class="btn" id="viewerReloadBtn" type="button">↻</button>
+        <a class="btn btn-primary" id="viewerExternalBtn" href="#" target="_blank" rel="noopener">External</a>
+      </div>
+    </div>
+    <div class="viewer-frame-wrap">
+      <iframe class="viewer-frame" id="viewerFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+      <div class="viewer-fallback" id="viewerFallback">
+        <div class="viewer-fallback-card">
+          <h3>Cannot Open Inside RT</h3>
+          <p id="viewerFallbackText">This website blocks embedding inside RT for security reasons. Open it in your browser or app.</p>
+          <div class="viewer-fallback-actions">
+            <button class="btn btn-primary" id="fallbackOpenBtn" type="button">Open External</button>
+            <button class="btn" id="fallbackRetryBtn" type="button">Retry</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="viewer-hint">
+      <span>Tap External if the page fails to load</span>
+      <button class="btn" id="viewerCloseBtn" type="button">Close</button>
     </div>
   </div>
 
@@ -709,17 +1340,158 @@
   <script>
     const STORAGE_KEY = 'rt_apps_v2';
     const LIVE_STORAGE_KEY = 'rt_live_hosts_v1';
+    const BANNER_STORAGE_KEY = 'rt_drawer_banner_v1';
+    const REF_CODE_STORAGE_KEY = 'rt_referral_code_v1';
+    const PAYOUT_STORAGE_KEY = 'rt_payout_methods_v1';
     const ALL_APP_KEYS = ['rt_apps_v2', 'bayzid_hub_apps_v1', 'rt_apps_v1'];
+    const BOT_URL = 'https://t.me/RT_app_help_bot';
 
-    const seedApps = [
+    const telegramIconSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="tgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#tgGrad)"/><path fill="#fff" d="M18.8 6.3c.2-.8-.7-1.4-1.4-1.1L5.2 10.1c-.8.3-.7 1.4.1 1.6l3 1 1.1 3.7c.2.7 1.1.9 1.6.4l1.7-1.6 3.2 2.4c.6.4 1.4.1 1.6-.6l2.3-12.1zm-2.6 2.3-6.4 5.8-.3 2.4-.8-2.6 7.5-5.6z"/></svg>';
+    const githubIconSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#18181b"/><path fill="#fff" d="M12 4.5a7.5 7.5 0 0 0-2.37 14.62c.38.07.52-.16.52-.36v-1.3c-2.12.46-2.57-.9-2.57-.9-.35-.88-.85-1.12-.85-1.12-.7-.48.05-.47.05-.47.77.05 1.18.8 1.18.8.68 1.17 1.8.83 2.23.64.07-.5.27-.83.49-1.02-1.7-.2-3.48-.85-3.48-3.78 0-.84.3-1.52.79-2.06-.08-.2-.34-.98.08-2.04 0 0 .64-.2 2.1.79a7.3 7.3 0 0 1 3.83 0c1.46-.99 2.1-.79 2.1-.79.42 1.06.16 1.84.08 2.04.49.54.79 1.22.79 2.06 0 2.94-1.79 3.58-3.5 3.77.28.24.53.72.53 1.45v2.15c0 .2.14.44.52.36A7.5 7.5 0 0 0 12 4.5z"/></svg>';
+    const youtubeIconSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#dc2626"/><path fill="#fff" d="M19.3 8.4a2.1 2.1 0 0 0-1.5-1.5C16.5 6.5 12 6.5 12 6.5s-4.5 0-5.8.4a2.1 2.1 0 0 0-1.5 1.5C4.3 9.7 4.3 12 4.3 12s0 2.3.4 3.6a2.1 2.1 0 0 0 1.5 1.5c1.3.4 5.8.4 5.8.4s4.5 0 5.8-.4a2.1 2.1 0 0 0 1.5-1.5c.4-1.3.4-3.6.4-3.6s0-2.3-.4-3.6zM10.4 14.3V9.7l3.9 2.3-3.9 2.3z"/></svg>';
+    const tiktokIconSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#09090b"/><path fill="#22d3ee" d="M14.7 5.5c.4 1.1 1.2 1.9 2.3 2.2V9.8c-1 0-1.9-.3-2.7-.8v4.6a4.1 4.1 0 1 1-4.1-4.1c.2 0 .5 0 .7.1v2.1a2 2 0 1 0 1.3 1.9V5.5h2.5z"/><path fill="#f43f5e" d="M15.4 5.5h1.6c.4 1.1 1.2 1.9 2.3 2.2v1.6c-1 0-1.9-.3-2.7-.8v4.6a4.1 4.1 0 0 1-3.4 4 4.1 4.1 0 0 0 1.4-4V9.5c.8.5 1.7.8 2.7.8V8.7c-1.1-.3-1.9-1.1-2.3-2.2z"/></svg>';
+    const refIconSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#7c3aed"/><path fill="#fff" d="M16 14a3 3 0 0 0-2.4 1.2l-3.2-1.6a3 3 0 0 0 0-3.2l3.2-1.6A3 3 0 1 0 13 6a3 3 0 0 0 .1.7L9.9 8.3a3 3 0 1 0 0 7.4l3.2 1.6A3 3 0 1 0 16 14z"/></svg>';
+    const adsIconSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#d97706"/><path fill="#fff" d="M10 8.5v7l6-3.5-6-3.5zM4 6h16v12H4V6zm2 2v8h12V8H6z"/></svg>';
+    const withdrawIconSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0d9488"/><path fill="#fff" d="M4 7h16v10H4V7zm2 2v6h12V9H6zm6 1.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>';
+
+    const PAYOUT_METHODS = [
       {
-        id: 'seed-home-1',
-        name: 'GitHub',
-        url: 'https://github.com',
-        iconHtml: '',
-        target: 'home'
+        id: 'bkash',
+        name: 'bKash',
+        placeholder: 'bKash Mobile Number (01XXXXXXXXX)',
+        extraLabel: 'Account Type (Personal / Agent)',
+        logo: '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#e2136e"/><text x="24" y="29" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="sans-serif">bKash</text></svg>'
+      },
+      {
+        id: 'nagad',
+        name: 'Nagad',
+        placeholder: 'Nagad Mobile Number (01XXXXXXXXX)',
+        extraLabel: 'Account Type (Personal)',
+        logo: '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#f97316"/><text x="24" y="29" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="sans-serif">Nagad</text></svg>'
+      },
+      {
+        id: 'rocket',
+        name: 'Rocket',
+        placeholder: 'Rocket Account Number',
+        extraLabel: 'Check Digit (Optional)',
+        logo: '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#7e22ce"/><text x="24" y="29" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800" font-family="sans-serif">Rocket</text></svg>'
+      },
+      {
+        id: 'phonepe',
+        name: 'PhonePe',
+        placeholder: 'PhonePe UPI ID / Mobile Number',
+        extraLabel: 'UPI Handle (Optional)',
+        logo: '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#5f259f"/><text x="24" y="29" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800" font-family="sans-serif">PhonePe</text></svg>'
+      },
+      {
+        id: 'googlepay',
+        name: 'Google Pay',
+        placeholder: 'Google Pay UPI ID / Phone',
+        extraLabel: 'Bank Link Note (Optional)',
+        logo: '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1d4ed8"/><text x="24" y="29" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="sans-serif">GPay</text></svg>'
+      },
+      {
+        id: 'binance',
+        name: 'Binance',
+        placeholder: 'Binance Pay ID / UID / Wallet Address',
+        extraLabel: 'Network (BEP20 / TRC20)',
+        logo: '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#111827"/><path fill="#f3ba2f" d="M24 10l6.2 6.2-3.7 3.7L24 17.4l-2.5 2.5-3.7-3.7L24 10zm-10 10l3.7 3.7-3.7 3.7L10.3 23.7 14 20zm20 0l3.7 3.7-3.7 3.7-3.7-3.7L34 20zM24 23.6l3.7 3.7L24 31l-3.7-3.7 3.7-3.7zM24 32.6l6.2 6.2L24 45l-6.2-6.2 6.2-6.2z"/></svg>'
+      },
+      {
+        id: 'localbank',
+        name: 'Local Bank',
+        placeholder: 'Bank Account Number / IBAN',
+        extraLabel: 'Bank Name, Branch & Routing',
+        logo: '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0f766e"/><path fill="#fff" d="M24 12l12 6v2H12v-2l12-6zm-9 10h3v10h-3V22zm7.5 0h3v10h-3V22zm7.5 0h3v10h-3V22zM12 34h24v3H12v-3z"/></svg>'
       }
     ];
+
+    const seedApps = [
+      { id: 'seed-home-1', name: 'GitHub', url: 'https://github.com', iconHtml: githubIconSvg, target: 'home', kind: 'apps' },
+      { id: 'seed-home-2', name: 'YouTube', url: 'https://youtube.com', iconHtml: youtubeIconSvg, target: 'home', kind: 'apps' },
+      { id: 'seed-home-3', name: 'TikTok', url: 'https://tiktok.com', iconHtml: tiktokIconSvg, target: 'home', kind: 'apps' },
+      {
+        id: 'seed-rt-tg-hotvideounlimit',
+        name: 'hotvideoUnlimit',
+        url: 'https://t.me/hotvideoUnlimit',
+        iconHtml: telegramIconSvg,
+        target: 'rt',
+        kind: 'channels',
+        instant: true
+      }
+    ];
+
+    const KNOWN_BLOCKED_HOSTS = [
+      'github.com',
+      'youtube.com',
+      'www.youtube.com',
+      'youtu.be',
+      'tiktok.com',
+      'www.tiktok.com',
+      'facebook.com',
+      'www.facebook.com',
+      'instagram.com',
+      'www.instagram.com',
+      'x.com',
+      'twitter.com'
+    ];
+
+    let activeFilter = 'all';
+    let editingAppId = null;
+    let selectedPayoutMethodId = 'bkash';
+
+    document.getElementById('menuBotIcon').innerHTML = telegramIconSvg;
+    document.getElementById('menuRefIcon').innerHTML = refIconSvg;
+    document.getElementById('menuAdsIcon').innerHTML = adsIconSvg;
+    document.getElementById('menuWithdrawIcon').innerHTML = withdrawIconSvg;
+
+    function isTelegramUrl(url) {
+      return /^https?:\/\/(t\.me|telegram\.me|telegram\.dog)\//i.test(String(url || '').trim());
+    }
+
+    function isKnownBlockedHost(rawUrl) {
+      try {
+        const host = new URL(rawUrl).hostname.toLowerCase();
+        return KNOWN_BLOCKED_HOSTS.some(h => host === h || host.endsWith('.' + h));
+      } catch {
+        return false;
+      }
+    }
+
+    function getDefaultLogoForUrl(url) {
+      const u = String(url || '').toLowerCase();
+      if (isTelegramUrl(u)) return telegramIconSvg;
+      if (u.includes('github.com')) return githubIconSvg;
+      if (u.includes('youtube.com') || u.includes('youtu.be')) return youtubeIconSvg;
+      if (u.includes('tiktok.com')) return tiktokIconSvg;
+      return '';
+    }
+
+    function sanitizeIconHtml(html) {
+      if (!html || !html.trim()) return '';
+      const tpl = document.createElement('template');
+      tpl.innerHTML = html.trim();
+      const allowedTags = new Set(['IMG', 'SVG', 'PATH', 'CIRCLE', 'RECT', 'G', 'DEFS', 'LINEARGRADIENT', 'STOP']);
+      const walk = (node) => {
+        [...node.children].forEach(child => {
+          if (!allowedTags.has(child.tagName)) { child.remove(); return; }
+          [...child.attributes].forEach(attr => {
+            const n = attr.name.toLowerCase();
+            if (n.startsWith('on') || n === 'srcdoc' || n === 'style' || n === 'width' || n === 'height') {
+              child.removeAttribute(attr.name);
+              return;
+            }
+            if (n === 'src' || n === 'href') {
+              const v = attr.value.trim().toLowerCase();
+              if (v.startsWith('javascript:') || v.startsWith('data:text/html')) child.removeAttribute(attr.name);
+            }
+          });
+          walk(child);
+        });
+      };
+      walk(tpl.content);
+      return tpl.innerHTML.trim();
+    }
 
     function normalizeRecord(item) {
       if (!item || !item.name || !item.url) return null;
@@ -727,12 +1499,17 @@
       if (target !== 'home' && target !== 'rt') {
         target = item.addedByAi ? 'rt' : 'home';
       }
+      const cleanUrl = String(item.url).trim();
+      const tg = isTelegramUrl(cleanUrl);
+      const cleanIcon = sanitizeIconHtml(String(item.iconHtml || '')) || getDefaultLogoForUrl(cleanUrl);
       return {
         id: item.id || ('app-' + Math.random().toString(36).slice(2, 8)),
         name: String(item.name).trim(),
-        url: String(item.url).trim(),
-        iconHtml: sanitizeIconHtml(String(item.iconHtml || '')),
-        target
+        url: cleanUrl,
+        iconHtml: tg ? telegramIconSvg : cleanIcon,
+        target,
+        kind: tg ? 'channels' : (item.kind === 'channels' ? 'channels' : 'apps'),
+        instant: Boolean(item.instant || tg)
       };
     }
 
@@ -755,11 +1532,17 @@
           }
         }
 
-        if (merged.length) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-          return merged;
+        if (!merged.some(a => a.target === 'home')) {
+          for (const s of seedApps.filter(a => a.target === 'home')) merged.push(s);
         }
-        return seedApps;
+
+        const tgSig = 'rt|https://t.me/hotvideounlimit|hotvideounlimit';
+        if (!seen.has(tgSig)) {
+          merged.unshift(seedApps[3]);
+        }
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        return merged;
       } catch {
         return seedApps;
       }
@@ -768,9 +1551,7 @@
     function saveApps(apps) {
       const serialized = JSON.stringify(apps);
       for (const key of ALL_APP_KEYS) {
-        try {
-          localStorage.setItem(key, serialized);
-        } catch {}
+        try { localStorage.setItem(key, serialized); } catch {}
       }
     }
 
@@ -784,9 +1565,128 @@
     }
 
     function saveLiveHosts(hosts) {
+      try { localStorage.setItem(LIVE_STORAGE_KEY, JSON.stringify(hosts)); } catch {}
+    }
+
+    function loadBanner() {
+      try { return localStorage.getItem(BANNER_STORAGE_KEY) || ''; } catch { return ''; }
+    }
+
+    function saveBanner(url) {
+      try { localStorage.setItem(BANNER_STORAGE_KEY, url || ''); } catch {}
+    }
+
+    function getOrCreateReferralCode(forceNew = false) {
       try {
-        localStorage.setItem(LIVE_STORAGE_KEY, JSON.stringify(hosts));
-      } catch {}
+        let code = localStorage.getItem(REF_CODE_STORAGE_KEY) || '';
+        if (!code || forceNew) {
+          const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+          let part = '';
+          for (let i = 0; i < 6; i++) part += chars[Math.floor(Math.random() * chars.length)];
+          code = 'RT-' + part;
+          localStorage.setItem(REF_CODE_STORAGE_KEY, code);
+        }
+        return code;
+      } catch {
+        return 'RT-882410';
+      }
+    }
+
+    function buildReferralLink(code) {
+      const base = window.location.origin && window.location.origin !== 'null'
+        ? (window.location.origin + window.location.pathname)
+        : 'https://rt-app.github.io/';
+      return `${base}?ref=${encodeURIComponent(code)}`;
+    }
+
+    function renderReferralUI(forceNew = false) {
+      const code = getOrCreateReferralCode(forceNew);
+      const link = buildReferralLink(code);
+      document.getElementById('referralCodeBadge').textContent = 'CODE: ' + code;
+      document.getElementById('referralLinkInput').value = link;
+    }
+
+    function loadPayoutMethods() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(PAYOUT_STORAGE_KEY));
+        return raw && typeof raw === 'object' ? raw : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function savePayoutMethods(data) {
+      try { localStorage.setItem(PAYOUT_STORAGE_KEY, JSON.stringify(data)); } catch {}
+    }
+
+    function escapeText(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function renderPayoutMethods() {
+      const grid = document.getElementById('payoutGrid');
+      const savedMap = loadPayoutMethods();
+      grid.innerHTML = '';
+
+      PAYOUT_METHODS.forEach(method => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'payout-method-btn' + (method.id === selectedPayoutMethodId ? ' active' : '');
+        btn.innerHTML = `
+          <div class="payout-method-logo">${method.logo}</div>
+          <div class="payout-method-name">${escapeText(method.name)}</div>
+          ${savedMap[method.id] ? '<span class="badge">Saved</span>' : ''}
+        `;
+        btn.onclick = () => {
+          selectedPayoutMethodId = method.id;
+          document.getElementById('payoutToast').textContent = '';
+          renderPayoutForm();
+          renderPayoutMethods();
+        };
+        grid.appendChild(btn);
+      });
+
+      const savedEntries = Object.entries(savedMap).filter(([, v]) => v && v.number);
+      const summary = document.getElementById('savedPayoutSummary');
+      if (!savedEntries.length) {
+        summary.textContent = 'No withdrawal method saved yet.';
+      } else {
+        summary.innerHTML = '<strong>Saved Methods:</strong><br>' + savedEntries.map(([id, v]) => {
+          const m = PAYOUT_METHODS.find(x => x.id === id);
+          const label = m ? m.name : id;
+          return `${escapeText(label)} — ${escapeText(v.holder || '')} (${escapeText(v.number)})`;
+        }).join('<br>');
+      }
+    }
+
+    function renderPayoutForm() {
+      const method = PAYOUT_METHODS.find(x => x.id === selectedPayoutMethodId) || PAYOUT_METHODS[0];
+      const saved = loadPayoutMethods()[method.id] || {};
+      document.getElementById('payoutFormTitle').textContent = `${method.name} Setup`;
+      document.getElementById('payoutAccountName').value = saved.holder || '';
+      const numInput = document.getElementById('payoutAccountNumber');
+      numInput.value = saved.number || '';
+      numInput.placeholder = method.placeholder;
+      const extraRow = document.getElementById('payoutExtraRow');
+      const extraInput = document.getElementById('payoutExtraField');
+      extraRow.style.display = 'grid';
+      extraInput.placeholder = method.extraLabel;
+      extraInput.value = saved.extra || '';
+    }
+
+    function renderBanner() {
+      const slot = document.getElementById('rtBannerSlot');
+      const input = document.getElementById('bannerUrlInput');
+      const url = loadBanner();
+      if (input && !input.value && url) input.value = url;
+
+      slot.innerHTML = '';
+      if (!url) return;
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = '';
+      img.onerror = () => { slot.innerHTML = ''; };
+      slot.appendChild(img);
     }
 
     function normalizeUrl(raw) {
@@ -806,50 +1706,17 @@
       if (!clean) return '';
       try {
         const u = new URL(clean);
-        if (!u.searchParams.has('utm_source')) {
-          u.searchParams.set('utm_source', 'RT');
-        }
+        if (/^(t\.me|telegram\.me|telegram\.dog)$/i.test(u.hostname)) return u.href;
+        if (!u.searchParams.has('utm_source')) u.searchParams.set('utm_source', 'RT');
         return u.href;
       } catch {
         return clean;
       }
     }
 
-    function sanitizeIconHtml(html) {
-      if (!html || !html.trim()) return '';
-      const tpl = document.createElement('template');
-      tpl.innerHTML = html.trim();
-      const allowedTags = new Set(['IMG', 'SVG', 'PATH', 'CIRCLE', 'RECT', 'G', 'DEFS', 'LINEARGRADIENT', 'STOP']);
-
-      const walk = (node) => {
-        [...node.children].forEach(child => {
-          if (!allowedTags.has(child.tagName)) {
-            child.remove();
-            return;
-          }
-          [...child.attributes].forEach(attr => {
-            const n = attr.name.toLowerCase();
-            if (n.startsWith('on') || n === 'srcdoc' || n === 'style' || n === 'width' || n === 'height') {
-              child.removeAttribute(attr.name);
-              return;
-            }
-            if (n === 'src' || n === 'href') {
-              const v = attr.value.trim().toLowerCase();
-              if (v.startsWith('javascript:') || v.startsWith('data:text/html')) {
-                child.removeAttribute(attr.name);
-              }
-            }
-          });
-          walk(child);
-        });
-      };
-      walk(tpl.content);
-      return tpl.innerHTML.trim();
-    }
-
     function renderIcon(container, app) {
       container.innerHTML = '';
-      const clean = sanitizeIconHtml(app.iconHtml);
+      const clean = sanitizeIconHtml(app.iconHtml) || getDefaultLogoForUrl(app.url);
       if (clean) {
         container.innerHTML = clean;
         const img = container.querySelector('img');
@@ -857,37 +1724,140 @@
           img.loading = 'eager';
           img.decoding = 'async';
           img.referrerPolicy = 'no-referrer';
-          img.onerror = function () {
-            container.textContent = (app.name || 'AP').slice(0, 2).toUpperCase();
-          };
+          img.onerror = () => { container.textContent = (app.name || 'AP').slice(0, 2).toUpperCase(); };
         }
       } else {
         container.textContent = (app.name || 'AP').slice(0, 2).toUpperCase();
       }
     }
 
+    const viewerOverlay = document.getElementById('viewerOverlay');
+    const viewerFrame = document.getElementById('viewerFrame');
+    const viewerTitle = document.getElementById('viewerTitle');
+    const viewerExternalBtn = document.getElementById('viewerExternalBtn');
+    const viewerFallback = document.getElementById('viewerFallback');
+    const viewerFallbackText = document.getElementById('viewerFallbackText');
+    let activeViewerUrl = '';
+    let fallbackTimer = null;
+
+    function showViewerFallback(reasonText) {
+      viewerFallbackText.textContent = reasonText || 'This website blocks embedding inside RT for security reasons. Open it in your browser or app.';
+      viewerFallback.classList.add('show');
+    }
+
+    function hideViewerFallback() {
+      viewerFallback.classList.remove('show');
+    }
+
+    function openInRTViewer(url, title = 'RT') {
+      const targetUrl = tagUrlWithRT(url);
+      if (!targetUrl) return;
+      if (isTelegramUrl(targetUrl)) {
+        window.location.href = targetUrl;
+        return;
+      }
+      activeViewerUrl = targetUrl;
+      viewerTitle.textContent = title || targetUrl;
+      viewerExternalBtn.href = targetUrl;
+      hideViewerFallback();
+      viewerOverlay.classList.add('open');
+
+      clearTimeout(fallbackTimer);
+      if (isKnownBlockedHost(targetUrl)) {
+        viewerFrame.src = 'about:blank';
+        showViewerFallback(`${title || 'This site'} cannot be opened inside RT. Tap Open External below.`);
+        return;
+      }
+
+      viewerFrame.src = targetUrl;
+      fallbackTimer = setTimeout(() => {
+        try {
+          const href = viewerFrame.contentWindow && viewerFrame.contentWindow.location.href;
+          if (!href || href === 'about:blank') {
+            showViewerFallback('The page is taking too long or is blocked in iframe.');
+          }
+        } catch {}
+      }, 4500);
+    }
+
+    viewerFrame.addEventListener('load', () => {
+      if (!activeViewerUrl || viewerFrame.src === 'about:blank') return;
+      try {
+        const href = viewerFrame.contentWindow && viewerFrame.contentWindow.location.href;
+        if (href === 'about:blank') {
+          showViewerFallback('The page could not load inside RT. Tap Open External.');
+        }
+      } catch {}
+    });
+
+    viewerFrame.addEventListener('error', () => {
+      clearTimeout(fallbackTimer);
+      showViewerFallback('Network or iframe restrictions prevented loading inside RT.');
+    });
+
+    document.getElementById('fallbackOpenBtn').onclick = () => {
+      if (!activeViewerUrl) return;
+      window.open(activeViewerUrl, '_blank', 'noopener');
+    };
+
+    document.getElementById('fallbackRetryBtn').onclick = () => {
+      if (!activeViewerUrl) return;
+      hideViewerFallback();
+      viewerFrame.src = activeViewerUrl;
+      clearTimeout(fallbackTimer);
+      fallbackTimer = setTimeout(() => {
+        showViewerFallback('Still blocked inside RT. Tap Open External.');
+      }, 4500);
+    };
+
+    document.getElementById('viewerBackBtn').onclick = () => {
+      try {
+        if (!viewerFallback.classList.contains('show') && viewerFrame.contentWindow && viewerFrame.contentWindow.history.length > 1) {
+          viewerFrame.contentWindow.history.back();
+          return;
+        }
+      } catch {}
+      clearTimeout(fallbackTimer);
+      hideViewerFallback();
+      viewerOverlay.classList.remove('open');
+      viewerFrame.src = 'about:blank';
+    };
+
+    document.getElementById('viewerReloadBtn').onclick = () => {
+      if (!activeViewerUrl) return;
+      hideViewerFallback();
+      viewerFrame.src = activeViewerUrl;
+    };
+
+    document.getElementById('viewerCloseBtn').onclick = () => {
+      clearTimeout(fallbackTimer);
+      hideViewerFallback();
+      viewerOverlay.classList.remove('open');
+      viewerFrame.src = 'about:blank';
+    };
+
     const rtSplash = document.getElementById('rtSplash');
     const rtProgressBar = document.getElementById('rtProgressBar');
     let launchTimer = null;
 
-    function launchViaRT(url) {
-      const taggedUrl = tagUrlWithRT(url);
-      if (!taggedUrl) return;
-
+    function launchViaRT(url, instant = false, title = 'RT') {
+      const targetUrl = instant ? normalizeUrl(url) : tagUrlWithRT(url);
+      if (!targetUrl) return;
+      if (instant || isTelegramUrl(targetUrl)) {
+        window.location.href = targetUrl;
+        return;
+      }
       rtProgressBar.style.transition = 'none';
       rtProgressBar.style.width = '0%';
       rtSplash.classList.add('show');
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          rtProgressBar.style.transition = 'width 2s linear';
-          rtProgressBar.style.width = '100%';
-        });
-      });
-
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        rtProgressBar.style.transition = 'width 2s linear';
+        rtProgressBar.style.width = '100%';
+      }));
       clearTimeout(launchTimer);
       launchTimer = setTimeout(() => {
-        window.location.href = taggedUrl;
+        rtSplash.classList.remove('show');
+        openInRTViewer(targetUrl, title);
       }, 2000);
     }
 
@@ -895,7 +1865,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'app-card';
-      btn.onclick = () => launchViaRT(app.url);
+      btn.onclick = () => launchViaRT(app.url, Boolean(app.instant || isTelegramUrl(app.url)), app.name);
 
       const icon = document.createElement('div');
       icon.className = 'app-icon';
@@ -906,42 +1876,115 @@
       name.textContent = app.name;
 
       btn.append(icon, name);
-
       if (showRtBadge) {
         const badge = document.createElement('span');
-        badge.className = 'badge';
-        badge.textContent = 'RT';
+        badge.className = isTelegramUrl(app.url) ? 'badge badge-tg' : 'badge';
+        badge.textContent = isTelegramUrl(app.url) ? 'TG' : 'RT';
         btn.appendChild(badge);
       }
       return btn;
     }
 
-    function escapeText(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+    function renderSearchResults(apps, liveHosts) {
+      const input = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('searchClear');
+      const box = document.getElementById('searchResults');
+      const q = (input.value || '').trim().toLowerCase();
+
+      clearBtn.classList.toggle('show', Boolean(q));
+      box.innerHTML = '';
+
+      if (!q) {
+        box.classList.remove('show');
+        return;
+      }
+
+      box.classList.add('show');
+
+      const matchedApps = apps.filter(a =>
+        a.name.toLowerCase().includes(q) ||
+        a.url.toLowerCase().includes(q) ||
+        a.target.toLowerCase().includes(q)
+      );
+
+      const matchedLive = liveHosts.filter(h =>
+        (h.name || '').toLowerCase().includes(q) ||
+        (h.url || '').toLowerCase().includes(q)
+      );
+
+      if (!matchedApps.length && !matchedLive.length) {
+        box.innerHTML = '<div class="search-empty">No matching results found</div>';
+        return;
+      }
+
+      matchedApps.forEach(app => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'admin-item';
+        row.style.width = '100%';
+        row.style.textAlign = 'left';
+        row.onclick = () => launchViaRT(app.url, Boolean(app.instant || isTelegramUrl(app.url)), app.name);
+
+        const left = document.createElement('div');
+        left.className = 'admin-item-left';
+        const mini = document.createElement('div');
+        mini.className = 'mini-icon';
+        renderIcon(mini, app);
+        const meta = document.createElement('div');
+        meta.className = 'admin-meta';
+        meta.innerHTML = `<strong>${escapeText(app.name)}</strong><span>${escapeText(app.url)}</span>`;
+        left.append(mini, meta);
+
+        const tag = document.createElement('span');
+        tag.className = isTelegramUrl(app.url) ? 'badge badge-tg' : 'badge';
+        tag.textContent = app.target === 'rt' ? (isTelegramUrl(app.url) ? 'RT • TG' : 'RT') : 'HOME';
+
+        row.append(left, tag);
+        box.appendChild(row);
+      });
+
+      matchedLive.forEach(host => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'admin-item';
+        row.style.width = '100%';
+        row.style.textAlign = 'left';
+        row.onclick = () => launchViaRT(host.url, false, host.name);
+
+        const left = document.createElement('div');
+        left.className = 'admin-item-left';
+        const mini = document.createElement('div');
+        mini.className = 'mini-icon';
+        const src = host.avatar || 'https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/ec565a27-7774-4b4c-94cf-10bf645122ba.png';
+        mini.innerHTML = `<img src="${escapeText(src)}" alt="" />`;
+        const meta = document.createElement('div');
+        meta.className = 'admin-meta';
+        meta.innerHTML = `<strong>${escapeText(host.name)} • LIVE</strong><span>${escapeText(host.url)}</span>`;
+        left.append(mini, meta);
+
+        const tag = document.createElement('span');
+        tag.className = 'badge';
+        tag.textContent = 'LIVE';
+
+        row.append(left, tag);
+        box.appendChild(row);
+      });
     }
 
     function renderLiveStrip() {
       const strip = document.getElementById('liveStrip');
       const liveList = document.getElementById('liveList');
       const hosts = loadLiveHosts().filter(h => h && h.isLive !== false);
-
       strip.innerHTML = '';
       liveList.innerHTML = '';
-
-      if (!hosts.length) {
-        strip.classList.remove('show');
-        return;
-      }
-
+      if (!hosts.length) { strip.classList.remove('show'); return; }
       strip.classList.add('show');
 
       hosts.forEach(host => {
         const pill = document.createElement('button');
         pill.type = 'button';
         pill.className = 'live-pill';
-        pill.onclick = () => launchViaRT(host.url);
+        pill.onclick = () => launchViaRT(host.url, false, host.name);
 
         const tag = document.createElement('span');
         tag.className = 'live-tag';
@@ -954,111 +1997,247 @@
         avatar.className = 'live-avatar';
         avatar.src = host.avatar || 'https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/ec565a27-7774-4b4c-94cf-10bf645122ba.png';
         avatar.alt = host.name || 'Live';
-        avatar.onerror = function() {
-          this.src = 'https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/ec565a27-7774-4b4c-94cf-10bf645122ba.png';
-        };
+        avatar.onerror = function() { this.src = 'https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/ec565a27-7774-4b4c-94cf-10bf645122ba.png'; };
 
         const logo = document.createElement('img');
         logo.className = 'live-app-logo';
         logo.src = host.appLogo || 'https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/ec565a27-7774-4b4c-94cf-10bf645122ba.png';
         logo.alt = host.appName || 'App';
-        logo.onerror = function() {
-          this.style.display = 'none';
-        };
+        logo.onerror = function() { this.style.display = 'none'; };
 
         wrap.append(avatar, logo);
-
         const name = document.createElement('div');
         name.className = 'live-name';
         name.textContent = host.name || 'Live';
-
         pill.append(tag, wrap, name);
         strip.appendChild(pill);
 
         const row = document.createElement('div');
         row.className = 'admin-item';
-        row.innerHTML = `
-          <div class="admin-item-left">
-            <div class="mini-icon"><img src="${escapeText(avatar.src)}" alt="" /></div>
-            <div class="admin-meta">
-              <strong>${escapeText(host.name)} • LIVE</strong>
-              <span>${escapeText(host.url)}</span>
-            </div>
-          </div>
-        `;
+        row.innerHTML = `<div class="admin-item-left"><div class="mini-icon"><img src="${escapeText(avatar.src)}" alt="" /></div><div class="admin-meta"><strong>${escapeText(host.name)} • LIVE</strong><span>${escapeText(host.url)}</span></div></div>`;
         const del = document.createElement('button');
         del.className = 'btn';
-        del.textContent = 'মুছুন';
+        del.textContent = 'Delete';
         del.onclick = () => {
-          const next = loadLiveHosts().filter(item => item.id !== host.id);
-          saveLiveHosts(next);
+          saveLiveHosts(loadLiveHosts().filter(item => item.id !== host.id));
           renderLiveStrip();
+          renderSearchResults(loadApps(), loadLiveHosts());
         };
         row.appendChild(del);
         liveList.appendChild(row);
       });
     }
 
+    function resetManualForm() {
+      editingAppId = null;
+      document.getElementById('manualName').value = '';
+      document.getElementById('manualUrl').value = '';
+      document.getElementById('manualIconHtml').value = '';
+      document.getElementById('manualTarget').value = 'home';
+      document.getElementById('manualAddBtn').textContent = 'Save App';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+
     function renderAll() {
       const apps = loadApps();
+      const liveHosts = loadLiveHosts();
       const homeGrid = document.getElementById('homeGrid');
       const rtGrid = document.getElementById('rtGrid');
       const adminList = document.getElementById('adminList');
-
       homeGrid.innerHTML = '';
       rtGrid.innerHTML = '';
       adminList.innerHTML = '';
 
-      const homeApps = apps.filter(a => a.target === 'home');
+      const homeApps = apps.filter(a => a.target === 'home').filter(a => {
+        if (activeFilter === 'apps') return a.kind !== 'channels';
+        if (activeFilter === 'channels') return a.kind === 'channels';
+        return true;
+      });
       const rtApps = apps.filter(a => a.target === 'rt');
 
-      homeApps.forEach(app => homeGrid.appendChild(buildCard(app, false)));
-      rtApps.forEach(app => rtGrid.appendChild(buildCard(app, true)));
+      if (homeApps.length) {
+        homeApps.forEach(app => homeGrid.appendChild(buildCard(app, false)));
+      } else {
+        homeGrid.innerHTML = '<div class="empty-grid">No apps in this filter</div>';
+      }
+
+      if (rtApps.length) {
+        rtApps.forEach(app => rtGrid.appendChild(buildCard(app, true)));
+      } else {
+        rtGrid.innerHTML = '<div class="empty-grid">No apps in RT drawer yet</div>';
+      }
 
       apps.forEach(app => {
         const row = document.createElement('div');
         row.className = 'admin-item';
-
         const left = document.createElement('div');
         left.className = 'admin-item-left';
-
         const mini = document.createElement('div');
         mini.className = 'mini-icon';
         renderIcon(mini, app);
-
         const meta = document.createElement('div');
         meta.className = 'admin-meta';
         meta.innerHTML = `<strong>${escapeText(app.name)} (${app.target.toUpperCase()})</strong><span>${escapeText(app.url)}</span>`;
-
         left.append(mini, meta);
+
+        const actions = document.createElement('div');
+        actions.className = 'admin-item-actions';
+
+        const edit = document.createElement('button');
+        edit.className = 'btn';
+        edit.textContent = 'Edit';
+        edit.onclick = () => {
+          editingAppId = app.id;
+          document.getElementById('manualName').value = app.name;
+          document.getElementById('manualUrl').value = app.url;
+          document.getElementById('manualTarget').value = app.target;
+          document.getElementById('manualIconHtml').value = app.iconHtml || '';
+          document.getElementById('manualAddBtn').textContent = 'Update';
+          document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+          document.getElementById('manualName').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
 
         const del = document.createElement('button');
         del.className = 'btn';
-        del.textContent = 'মুছুন';
+        del.textContent = 'Delete';
         del.onclick = () => {
-          const next = loadApps().filter(item => item.id !== app.id);
-          saveApps(next);
+          if (editingAppId === app.id) resetManualForm();
+          saveApps(loadApps().filter(item => item.id !== app.id));
           renderAll();
         };
 
-        row.append(left, del);
+        actions.append(edit, del);
+        row.append(left, actions);
         adminList.appendChild(row);
       });
 
       renderLiveStrip();
+      renderBanner();
+      renderSearchResults(apps, liveHosts);
     }
 
-    function addApp({ name, url, iconHtml, target }) {
+    const menuOverlay = document.getElementById('menuOverlay');
+    const referralOverlay = document.getElementById('referralOverlay');
+    const adsOverlay = document.getElementById('adsOverlay');
+    const withdrawOverlay = document.getElementById('withdrawOverlay');
+
+    document.getElementById('menuDotsBtn').onclick = () => menuOverlay.classList.add('open');
+    document.getElementById('closeMenu').onclick = () => menuOverlay.classList.remove('open');
+
+    document.getElementById('openBotMenuBtn').onclick = () => {
+      menuOverlay.classList.remove('open');
+      window.location.href = BOT_URL;
+    };
+
+    document.getElementById('openReferralMenuBtn').onclick = () => {
+      menuOverlay.classList.remove('open');
+      document.getElementById('refToast').textContent = '';
+      renderReferralUI(false);
+      referralOverlay.classList.add('open');
+    };
+    document.getElementById('closeReferral').onclick = () => referralOverlay.classList.remove('open');
+
+    document.getElementById('regenerateRefBtn').onclick = () => {
+      renderReferralUI(true);
+      document.getElementById('refToast').textContent = 'New referral link generated.';
+    };
+
+    document.getElementById('copyRefBtn').onclick = async () => {
+      const link = document.getElementById('referralLinkInput').value;
+      try {
+        await navigator.clipboard.writeText(link);
+        document.getElementById('refToast').textContent = 'Referral link copied.';
+      } catch {
+        document.getElementById('refToast').textContent = 'Copy manually from the input field.';
+      }
+    };
+
+    document.getElementById('shareRefBtn').onclick = async () => {
+      const link = document.getElementById('referralLinkInput').value;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'RT', text: 'Join RT using my referral link:', url: link });
+          return;
+        } catch {}
+      }
+      document.getElementById('refToast').textContent = 'Share not supported on this device; link ready to copy.';
+    };
+
+    document.getElementById('openAdsMenuBtn').onclick = () => {
+      menuOverlay.classList.remove('open');
+      adsOverlay.classList.add('open');
+    };
+    document.getElementById('closeAds').onclick = () => adsOverlay.classList.remove('open');
+
+    document.getElementById('openWithdrawMenuBtn').onclick = () => {
+      menuOverlay.classList.remove('open');
+      document.getElementById('payoutToast').textContent = '';
+      renderPayoutMethods();
+      renderPayoutForm();
+      withdrawOverlay.classList.add('open');
+    };
+    document.getElementById('closeWithdraw').onclick = () => withdrawOverlay.classList.remove('open');
+
+    document.getElementById('savePayoutBtn').onclick = () => {
+      const holder = document.getElementById('payoutAccountName').value.trim();
+      const number = document.getElementById('payoutAccountNumber').value.trim();
+      const extra = document.getElementById('payoutExtraField').value.trim();
+      if (!holder || !number) {
+        document.getElementById('payoutToast').textContent = 'Please enter account holder name and number.';
+        return;
+      }
+      const map = loadPayoutMethods();
+      map[selectedPayoutMethodId] = { holder, number, extra };
+      savePayoutMethods(map);
+      renderPayoutMethods();
+      const method = PAYOUT_METHODS.find(x => x.id === selectedPayoutMethodId);
+      document.getElementById('payoutToast').textContent = `${method ? method.name : selectedPayoutMethodId} saved.`;
+    };
+
+    document.getElementById('clearPayoutBtn').onclick = () => {
+      const map = loadPayoutMethods();
+      delete map[selectedPayoutMethodId];
+      savePayoutMethods(map);
+      renderPayoutMethods();
+      renderPayoutForm();
+      document.getElementById('payoutToast').textContent = 'Saved method cleared.';
+    };
+
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+    searchInput.addEventListener('input', () => renderSearchResults(loadApps(), loadLiveHosts()));
+    searchClear.onclick = () => {
+      searchInput.value = '';
+      renderSearchResults(loadApps(), loadLiveHosts());
+      searchInput.focus();
+    };
+
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.onclick = () => {
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeFilter = pill.dataset.filter || 'all';
+        renderAll();
+      };
+    });
+
+    function addOrUpdateApp({ id = null, name, url, iconHtml, target, instant = false }) {
       const cleanUrl = normalizeUrl(url);
       if (!name || !cleanUrl) return false;
+      const tg = isTelegramUrl(cleanUrl);
       const apps = loadApps();
-      apps.unshift({
-        id: 'app-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      const record = {
+        id: id || ('app-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
         name: name.trim(),
         url: cleanUrl,
-        iconHtml: sanitizeIconHtml(iconHtml || ''),
-        target: target === 'rt' ? 'rt' : 'home'
-      });
+        iconHtml: tg ? telegramIconSvg : (sanitizeIconHtml(iconHtml || '') || getDefaultLogoForUrl(cleanUrl)),
+        target: target === 'rt' ? 'rt' : 'home',
+        kind: tg ? 'channels' : 'apps',
+        instant: Boolean(instant || tg)
+      };
+      const idx = apps.findIndex(a => a.id === record.id);
+      if (idx >= 0) apps[idx] = record;
+      else apps.unshift(record);
       saveApps(apps);
       renderAll();
       return true;
@@ -1080,17 +2259,13 @@
       });
       saveLiveHosts(hosts);
       renderLiveStrip();
+      renderSearchResults(loadApps(), loadLiveHosts());
       return true;
     }
 
     async function tryFetchLiveFeed(baseUrl) {
       const origin = new URL(baseUrl).origin;
-      const candidates = [
-        origin + '/live.json',
-        origin + '/api/live',
-        origin + '/live-users.json'
-      ];
-      for (const feed of candidates) {
+      for (const feed of [origin + '/live.json', origin + '/api/live', origin + '/live-users.json']) {
         try {
           const res = await fetch(feed, { mode: 'cors' });
           if (!res.ok) continue;
@@ -1126,100 +2301,89 @@
       log.scrollTop = log.scrollHeight;
     }
 
-    // Separate AI 1: RT Apps only
+    document.getElementById('saveBannerBtn').onclick = () => {
+      const raw = document.getElementById('bannerUrlInput').value.trim();
+      saveBanner(raw ? normalizeUrl(raw) : '');
+      renderBanner();
+    };
+
     document.getElementById('rtAiSendBtn').onclick = () => {
       const prompt = document.getElementById('rtAiPrompt').value.trim();
       if (!prompt) return;
       appendChat('rtChatLog', 'user', prompt);
-
       const urls = prompt.match(/https?:\/\/[^\s"'<>]+/gi) || [];
-      const nameMatch = prompt.match(/(?:নাম|name)\s*[:：]\s*(.+)/i);
+      const nameMatch = prompt.match(/(?:name|নাম)\s*[:：]\s*(.+)/i);
       const htmlMatch = prompt.match(/<img\b[^>]*\/?>|<svg\b[\s\S]*?<\/svg>/i);
-      const iconUrlMatch = prompt.match(/(?:আইকন|icon|ছবি|image|img)\s*[:：]\s*(https?:\/\/[^\s"'<>]+)/i);
-
-      const name = nameMatch ? nameMatch[1].split('\n')[0].trim() : (urls[0] ? new URL(urls[0]).hostname.replace(/^www\./, '') : '');
+      const iconUrlMatch = prompt.match(/(?:icon|image|img|আইকন|ছবি)\s*[:：]\s*(https?:\/\/[^\s"'<>]+)/i);
       const url = urls[0] || '';
+      const tg = isTelegramUrl(url);
+      const name = nameMatch ? nameMatch[1].split('\n')[0].trim() : (tg ? url.split('/').filter(Boolean).pop() : (url ? new URL(url).hostname.replace(/^www\./, '') : ''));
       let iconHtml = htmlMatch ? htmlMatch[0] : '';
-
-      if (!iconHtml) {
+      if (!iconHtml && !tg) {
         const directImgUrl = iconUrlMatch ? iconUrlMatch[1] : (urls.find(u => /\.(png|jpe?g|webp|gif|svg)(\?|$)/i.test(u) || u.includes('supaimg.com')) || '');
-        if (directImgUrl) {
-          iconHtml = `<img src="${directImgUrl}" alt="${escapeText(name || 'RT')}" />`;
-        }
+        if (directImgUrl) iconHtml = `<img src="${directImgUrl}" alt="${escapeText(name || 'RT')}" />`;
       }
-
-      if (addApp({ name, url, iconHtml, target: 'rt' })) {
-        appendChat('rtChatLog', 'ai', `"${name}" শুধু RT-তে পিকসহ যুক্ত হয়েছে।`);
+      if (addOrUpdateApp({ name, url, iconHtml, target: 'rt', instant: tg })) {
+        appendChat('rtChatLog', 'ai', `"${name}" added to RT drawer.`);
         document.getElementById('rtAiPrompt').value = '';
       } else {
-        appendChat('rtChatLog', 'ai', 'নাম বা বৈধ লিংক দাও।');
+        appendChat('rtChatLog', 'ai', 'Provide a valid name and URL.');
       }
     };
 
-    // Separate AI 2: Live Hosts only
     document.getElementById('liveAiSendBtn').onclick = async () => {
       const prompt = document.getElementById('liveAiPrompt').value.trim();
       if (!prompt) return;
       appendChat('liveChatLog', 'user', prompt);
-
       const urls = prompt.match(/https?:\/\/[^\s"'<>]+/gi) || [];
-      if (!urls.length) {
-        appendChat('liveChatLog', 'ai', 'বৈধ লাইভ লিংক দাও।');
-        return;
-      }
-
+      if (!urls.length) { appendChat('liveChatLog', 'ai', 'Provide a valid live URL.'); return; }
       const targetUrl = urls[0];
       const fetchedCount = await tryFetchLiveFeed(targetUrl);
       if (fetchedCount > 0) {
-        appendChat('liveChatLog', 'ai', `${targetUrl} থেকে ${fetchedCount} জন লাইভ প্রোফাইল হোম পেইজে যুক্ত হয়েছে।`);
+        appendChat('liveChatLog', 'ai', `Added ${fetchedCount} live profiles from ${targetUrl}.`);
         document.getElementById('liveAiPrompt').value = '';
         return;
       }
-
-      const nameMatch = prompt.match(/(?:নাম|name)\s*[:：]\s*(.+)/i);
-      const avatarMatch = prompt.match(/(?:ছবি|avatar|profile)\s*[:：]\s*(https?:\/\/[^\s"'<>]+)/i);
-      const logoMatch = prompt.match(/(?:লোগো|logo|icon)\s*[:：]\s*(https?:\/\/[^\s"'<>]+)/i);
-
+      const nameMatch = prompt.match(/(?:name|নাম)\s*[:：]\s*(.+)/i);
+      const avatarMatch = prompt.match(/(?:avatar|profile|ছবি)\s*[:：]\s*(https?:\/\/[^\s"'<>]+)/i);
+      const logoMatch = prompt.match(/(?:logo|icon|লোগো)\s*[:：]\s*(https?:\/\/[^\s"'<>]+)/i);
       const hostName = nameMatch ? nameMatch[1].split('\n')[0].trim() : new URL(targetUrl).hostname.replace(/^www\./, '');
-      const avatar = avatarMatch ? avatarMatch[1] : (urls[1] || '');
-      const appLogo = logoMatch ? logoMatch[1] : '';
-
-      if (addLiveHost({ name: hostName, url: targetUrl, avatar, appLogo })) {
-        appendChat('liveChatLog', 'ai', `"${hostName}" কে LIVE হিসেবে হোম পেইজে যুক্ত করা হয়েছে।`);
+      if (addLiveHost({ name: hostName, url: targetUrl, avatar: avatarMatch ? avatarMatch[1] : (urls[1] || ''), appLogo: logoMatch ? logoMatch[1] : '' })) {
+        appendChat('liveChatLog', 'ai', `"${hostName}" added as LIVE.`);
         document.getElementById('liveAiPrompt').value = '';
-      } else {
-        appendChat('liveChatLog', 'ai', 'বৈধ লাইভ লিংক দাও।');
       }
     };
 
     document.getElementById('syncLiveBtn').onclick = async () => {
       const hosts = loadLiveHosts();
-      if (!hosts.length) {
-        appendChat('liveChatLog', 'ai', 'সিঙ্ক করার মতো কোনো লাইভ ডোমেইন নেই।');
-        return;
-      }
+      if (!hosts.length) { appendChat('liveChatLog', 'ai', 'No live domains to sync.'); return; }
       let total = 0;
-      for (const h of hosts) {
-        total += await tryFetchLiveFeed(h.url);
-      }
-      appendChat('liveChatLog', 'ai', `Live Sync সম্পন্ন। নতুন পাওয়া লাইভ এন্ট্রি: ${total}`);
+      for (const h of hosts) total += await tryFetchLiveFeed(h.url);
+      appendChat('liveChatLog', 'ai', `Live Sync finished. New entries: ${total}`);
     };
 
     document.getElementById('manualAddBtn').onclick = () => {
       const name = document.getElementById('manualName').value.trim();
       const url = document.getElementById('manualUrl').value.trim();
+      const target = document.getElementById('manualTarget').value;
       const iconHtml = document.getElementById('manualIconHtml').value.trim();
-      if (!addApp({ name, url, iconHtml, target: 'home' })) {
-        alert('সঠিক নাম এবং লিংক দাও।');
+      if (!addOrUpdateApp({ id: editingAppId, name, url, iconHtml, target })) {
+        alert('Enter a valid name and URL.');
         return;
       }
-      document.getElementById('manualName').value = '';
-      document.getElementById('manualUrl').value = '';
-      document.getElementById('manualIconHtml').value = '';
+      resetManualForm();
     };
 
+    document.getElementById('cancelEditBtn').onclick = resetManualForm;
+
     document.getElementById('exportBtn').onclick = () => {
-      const payload = { apps: loadApps(), liveHosts: loadLiveHosts() };
+      const payload = {
+        apps: loadApps(),
+        liveHosts: loadLiveHosts(),
+        banner: loadBanner(),
+        referralCode: getOrCreateReferralCode(false),
+        payoutMethods: loadPayoutMethods()
+      };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -1233,60 +2397,45 @@
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       try {
-        const text = await file.text();
-        const data = JSON.parse(text);
+        const data = JSON.parse(await file.text());
         const incomingApps = Array.isArray(data) ? data : (Array.isArray(data.apps) ? data.apps : []);
         const current = loadApps();
         const merged = [...current];
         const seen = new Set(current.map(a => a.target + '|' + a.url.toLowerCase() + '|' + a.name.toLowerCase()));
-
         for (const item of incomingApps) {
           const norm = normalizeRecord(item);
           if (!norm) continue;
           const sig = norm.target + '|' + norm.url.toLowerCase() + '|' + norm.name.toLowerCase();
-          if (!seen.has(sig)) {
-            seen.add(sig);
-            merged.push(norm);
-          }
+          if (!seen.has(sig)) { seen.add(sig); merged.push(norm); }
         }
         saveApps(merged);
-
-        if (Array.isArray(data.liveHosts)) {
-          const currentLive = loadLiveHosts();
-          const liveMerged = [...currentLive, ...data.liveHosts.filter(Boolean)];
-          saveLiveHosts(liveMerged);
-        }
-
+        if (Array.isArray(data.liveHosts)) saveLiveHosts([...loadLiveHosts(), ...data.liveHosts.filter(Boolean)]);
+        if (typeof data.banner === 'string' && data.banner) saveBanner(data.banner);
+        if (data.payoutMethods && typeof data.payoutMethods === 'object') savePayoutMethods({ ...loadPayoutMethods(), ...data.payoutMethods });
         renderAll();
-        appendChat('rtChatLog', 'ai', 'ব্যাকআপ JSON সফলভাবে ইমপোর্ট হয়েছে।');
+        appendChat('rtChatLog', 'ai', 'JSON import completed.');
       } catch {
-        appendChat('rtChatLog', 'ai', 'JSON ফাইলটি ঠিকমতো পড়া যায়নি।');
+        appendChat('rtChatLog', 'ai', 'Failed to parse JSON file.');
       }
       importFile.value = '';
     };
 
     const rtOverlay = document.getElementById('rtOverlay');
-    document.getElementById('rtBtn').onclick = () => {
-      renderAll();
-      rtOverlay.classList.add('open');
-    };
+    document.getElementById('rtBtn').onclick = () => { renderAll(); rtOverlay.classList.add('open'); };
     document.getElementById('closeRt').onclick = () => rtOverlay.classList.remove('open');
 
     const adminOverlay = document.getElementById('adminOverlay');
     function checkAdminRoute() {
       const full = window.location.href.toLowerCase();
-      const isAdmin =
-        full.endsWith('bayzid.com') ||
-        full.endsWith('bayzid.com/') ||
-        window.location.hash.toLowerCase().includes('bayzid.com') ||
-        window.location.search.toLowerCase().includes('bayzid.com');
-      if (isAdmin) adminOverlay.classList.add('open');
+      if (full.endsWith('bayzid.com') || full.endsWith('bayzid.com/') || window.location.hash.toLowerCase().includes('bayzid.com') || window.location.search.toLowerCase().includes('bayzid.com')) {
+        adminOverlay.classList.add('open');
+      }
     }
-
     document.getElementById('closeAdmin').onclick = () => adminOverlay.classList.remove('open');
     window.addEventListener('hashchange', checkAdminRoute);
     window.addEventListener('storage', renderAll);
 
+    getOrCreateReferralCode(false);
     renderAll();
     checkAdminRoute();
   </script>
