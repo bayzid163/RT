@@ -259,10 +259,14 @@
 
     .app-icon img,
     .app-icon svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      object-fit: cover !important;
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
     }
 
     .app-name {
@@ -482,9 +486,10 @@
     }
 
     .mini-icon img, .mini-icon svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block !important;
     }
 
     .admin-meta {
@@ -647,7 +652,7 @@
       <div class="section-label">AI — RT অ্যাপ যোগ</div>
       <div class="ai-box">
         <div class="chat-log" id="rtChatLog">
-          <div class="msg ai">শুধু RT বাটনের ড্রয়ারে অ্যাপ যোগ করতে নাম, লিংক ও আইকন HTML দাও।</div>
+          <div class="msg ai">শুধু RT বাটনের ড্রয়ারে অ্যাপ যোগ করতে নাম, লিংক ও আইকন HTML (বা ছবির লিংক) দাও।</div>
         </div>
         <textarea id="rtAiPrompt" rows="3" placeholder="নাম: App&#10;লিংক: https://...&#10;আইকন: <img src=&quot;...&quot; />"></textarea>
         <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end;">
@@ -726,7 +731,7 @@
         id: item.id || ('app-' + Math.random().toString(36).slice(2, 8)),
         name: String(item.name).trim(),
         url: String(item.url).trim(),
-        iconHtml: String(item.iconHtml || ''),
+        iconHtml: sanitizeIconHtml(String(item.iconHtml || '')),
         target
       };
     }
@@ -824,7 +829,10 @@
           }
           [...child.attributes].forEach(attr => {
             const n = attr.name.toLowerCase();
-            if (n.startsWith('on') || n === 'srcdoc') child.removeAttribute(attr.name);
+            if (n.startsWith('on') || n === 'srcdoc' || n === 'style' || n === 'width' || n === 'height') {
+              child.removeAttribute(attr.name);
+              return;
+            }
             if (n === 'src' || n === 'href') {
               const v = attr.value.trim().toLowerCase();
               if (v.startsWith('javascript:') || v.startsWith('data:text/html')) {
@@ -836,7 +844,7 @@
         });
       };
       walk(tpl.content);
-      return tpl.innerHTML;
+      return tpl.innerHTML.trim();
     }
 
     function renderIcon(container, app) {
@@ -844,6 +852,15 @@
       const clean = sanitizeIconHtml(app.iconHtml);
       if (clean) {
         container.innerHTML = clean;
+        const img = container.querySelector('img');
+        if (img) {
+          img.loading = 'eager';
+          img.decoding = 'async';
+          img.referrerPolicy = 'no-referrer';
+          img.onerror = function () {
+            container.textContent = (app.name || 'AP').slice(0, 2).toUpperCase();
+          };
+        }
       } else {
         container.textContent = (app.name || 'AP').slice(0, 2).toUpperCase();
       }
@@ -1117,14 +1134,22 @@
 
       const urls = prompt.match(/https?:\/\/[^\s"'<>]+/gi) || [];
       const nameMatch = prompt.match(/(?:নাম|name)\s*[:：]\s*(.+)/i);
-      const htmlMatch = prompt.match(/<(?:img|svg)[\s\S]*?(?:\/>|<\/svg>)/i);
+      const htmlMatch = prompt.match(/<img\b[^>]*\/?>|<svg\b[\s\S]*?<\/svg>/i);
+      const iconUrlMatch = prompt.match(/(?:আইকন|icon|ছবি|image|img)\s*[:：]\s*(https?:\/\/[^\s"'<>]+)/i);
 
       const name = nameMatch ? nameMatch[1].split('\n')[0].trim() : (urls[0] ? new URL(urls[0]).hostname.replace(/^www\./, '') : '');
       const url = urls[0] || '';
-      const iconHtml = htmlMatch ? htmlMatch[0] : '';
+      let iconHtml = htmlMatch ? htmlMatch[0] : '';
+
+      if (!iconHtml) {
+        const directImgUrl = iconUrlMatch ? iconUrlMatch[1] : (urls.find(u => /\.(png|jpe?g|webp|gif|svg)(\?|$)/i.test(u) || u.includes('supaimg.com')) || '');
+        if (directImgUrl) {
+          iconHtml = `<img src="${directImgUrl}" alt="${escapeText(name || 'RT')}" />`;
+        }
+      }
 
       if (addApp({ name, url, iconHtml, target: 'rt' })) {
-        appendChat('rtChatLog', 'ai', `"${name}" শুধু RT-তে যুক্ত হয়েছে।`);
+        appendChat('rtChatLog', 'ai', `"${name}" শুধু RT-তে পিকসহ যুক্ত হয়েছে।`);
         document.getElementById('rtAiPrompt').value = '';
       } else {
         appendChat('rtChatLog', 'ai', 'নাম বা বৈধ লিংক দাও।');
@@ -1241,7 +1266,10 @@
     };
 
     const rtOverlay = document.getElementById('rtOverlay');
-    document.getElementById('rtBtn').onclick = () => rtOverlay.classList.add('open');
+    document.getElementById('rtBtn').onclick = () => {
+      renderAll();
+      rtOverlay.classList.add('open');
+    };
     document.getElementById('closeRt').onclick = () => rtOverlay.classList.remove('open');
 
     const adminOverlay = document.getElementById('adminOverlay');
